@@ -1,0 +1,186 @@
+.auth-page {
+  background: #faf7f2;
+  padding: 64px 24px;
+}
+.auth-shell {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 1040px;
+  margin: auto;
+  border: 1px solid #e7ddd1;
+  border-radius: 24px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 24px 80px #57321e0c;
+}
+.auth-story {
+  padding: 48px;
+  background: #efe5d6;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.auth-story h1 {
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  line-height: 1.3;
+  margin: 18px 0;
+}
+.auth-story img {
+  width: 220px;
+  max-width: 100%;
+  height: 220px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  align-self: center;
+  margin: 12px;
+}
+.auth-story > a {
+  margin-top: auto;
+  font-weight: 600;
+}
+.auth-panel {
+  padding: 44px;
+}
+.auth-tabs {
+  display: flex;
+  gap: 24px;
+  border-bottom: 1px solid #e7ddd1;
+  margin-bottom: 32px;
+}
+.auth-tabs a {
+  padding: 0 0 12px;
+}
+.auth-tabs [aria-current="page"] {
+  border-bottom: 2px solid #754b33;
+  font-weight: bold;
+}
+.auth-panel h2 {
+  font-size: 1.55rem;
+  line-height: 1.4;
+}
+.auth-panel form {
+  margin-top: 24px;
+}
+.auth-panel fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.auth-panel label {
+  display: block;
+  margin: 18px 0 8px;
+  font-weight: 600;
+  color: #483c32;
+}
+.auth-panel input {
+  display: block;
+  width: 100%;
+  border: 1px solid #cbbfb1;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-top: 7px;
+  background: #fff;
+  color: #332c28;
+}
+.password-field {
+  position: relative;
+}
+.password-field input {
+  padding-right: 76px;
+}
+.password-field button {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  font-size: 0.8rem;
+  color: #754b33;
+}
+.auth-panel .luca-button {
+  width: 100%;
+  margin-top: 20px;
+}
+.auth-notice {
+  background: #faf4e8;
+  border: 1px solid #e6d6bb;
+  border-radius: 10px;
+  padding: 16px;
+  line-height: 1.7;
+  color: #5a432f;
+}
+.form-error {
+  color: #9c2929;
+  margin-top: 16px;
+}
+.auth-small {
+  font-size: 0.9rem;
+  margin-top: 22px;
+}
+.auth-small a {
+  color: #754b33;
+  text-decoration: underline;
+}
+.auth-panel fieldset:disabled {
+  opacity: 0.65;
+}
+.auth-panel small {
+  color: #62564b;
+}
+.auth-panel fieldset:disabled input {
+  background: #f6f3ee;
+}
+.auth-panel fieldset:disabled button {
+  cursor: not-allowed;
+}
+@media (max-width: 700px) {
+  .auth-shell {
+    grid-template-columns: 1fr;
+  }
+  .auth-story {
+    padding: 28px;
+  }
+  .auth-story img {
+    display: none;
+  }
+  .auth-story > a {
+    margin-top: 12px;
+  }
+  .auth-panel {
+    padding: 28px;
+  }
+  .auth-page {
+    padding: 28px 14px;
+  }
+}
+
+/* Scoped account styling; does not restyle the original pages. */
+.auth-page .luca-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 12px 20px;
+  border: 1px solid #744830;
+  border-radius: 5px;
+  background: #744830;
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+  line-height: 1.5;
+}
+.auth-page .luca-button.secondary {
+  background: transparent;
+  color: #744830;
+}
+.auth-page .product-eyebrow {
+  font-size: 0.8rem;
+  color: #744830;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.auth-page :focus-visible {
+  outline: 2px solid #744830;
+  outline-offset: 3px;
+}

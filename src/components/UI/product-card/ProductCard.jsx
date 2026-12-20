@@ -1,16 +1,19 @@
 import React from "react";
 import "../../../styles/product-card.css";
 import { Link } from "react-router-dom";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { cartActions } from "../../../store/shopping-cart/cartSlice";
 import { favoritesActions } from "../../../store/favoritesSlice";
 
 const ProductCard = (props) => {
   const { id, title, image01, price } = props.item;
   const dispatch = useDispatch();
+  const favorite = useSelector((s) =>
+    s.favorites.items.some((item) => item.id === id),
+  );
 
   const toggleFavorite = () => {
-    dispatch(favoritesActions.addFavorite(props.item));
+    dispatch(favoritesActions.toggleFavorite(props.item));
   };
 
   const addToCart = () => {
@@ -20,14 +23,16 @@ const ProductCard = (props) => {
         title,
         image01,
         price,
-      })
+      }),
     );
   };
 
   return (
     <div className="product__item">
       <div className="product__img">
-        <img src={image01} alt="product-img" />
+        <Link to={`/foods/${id}`}>
+          <img src={image01} alt={title} loading="lazy" />
+        </Link>
       </div>
 
       <div className="product__content">
@@ -36,10 +41,19 @@ const ProductCard = (props) => {
         </h5>
         <div className="product__details">
           <span className="product__price">{price}DA</span>
-          <button className="favorite-btn" onClick={toggleFavorite}>
-            <i className="ri-heart-add-line"></i>
+          <button
+            className="favorite-btn"
+            aria-label={`${favorite ? "Remove from favorites" : "Add to favorites"}: ${title}`}
+            aria-pressed={favorite}
+            onClick={toggleFavorite}
+          >
+            <i className={favorite ? "ri-heart-fill" : "ri-heart-add-line"}></i>
           </button>
-          <button className="addTOCart__btn" onClick={addToCart}>
+          <button
+            className="addTOCart__btn"
+            aria-label={`Add to cart: ${title}`}
+            onClick={addToCart}
+          >
             <i className="ri-shopping-cart-line"></i>
           </button>
         </div>

@@ -71,7 +71,7 @@ const Footer = () => {
 
               <ListGroupItem className=" delivery__time-item border-0 ps-0">
               <span>
-                  Email: <a href="https://mail.google.com/mail/u/0/?tab=rm&ogbl#sent?compose=DmwnWrRlRQmCcKLGzPCRChWMSzFPbpzsbVghzwzRPxPZmwCsXcxfqmZWRSDgDDpckjFnJjpCBMmb">lucascastello69500@gmail.com</a>
+                  Email: <a href="mailto:lucascastello69500@gmail.com">lucascastello69500@gmail.com</a>
                 </span>
               </ListGroupItem>
             </ListGroup>
@@ -107,14 +107,14 @@ const Footer = () => {
               <span>
                 {" "}
                 <Link to="//www.facebook.com/lartisanpatissier.lucascastello">
-                  <i class="ri-facebook-line"></i>
+                  <i className="ri-facebook-line"></i>
                 </Link>{" "}
               </span>
 
               <span>
               {" "}
                 <Link to="//www.instagram.com/lapatisserieparlucascastello/?hl=fr">
-                <i class="ri-instagram-line"></i>
+                <i className="ri-instagram-line"></i>
                 </Link>{" "}
               </span>
             </div>

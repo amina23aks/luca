@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 
-import Helmet from "../components/Helmet/Helmet.js";
+import Helmet from "../components/Helmet/Helmet.jsx";
 import { Container, Row, Col, ListGroup, ListGroupItem } from "reactstrap";
 
 import heroImg from "../assets/images/lucas-hero.png";
@@ -16,7 +16,7 @@ import featureImg01 from "../assets/images/delivery.gif";
 import featureImg02 from "../assets/images/cake.gif";
 import featureImg03 from "../assets/images/box.gif";
 
-import products from "../assets/data/products.json";
+import products from "../lib/catalog";
 import ProductCard from "../components/UI/product-card/ProductCard.jsx";
 import whyImg from "../assets/images/why.jpg";
 
@@ -80,7 +80,7 @@ const Home = () => {
 
               <div className="hero__btns d-flex align-items-center gap-5 mt-4">
               <button className="order__btn d-flex align-items-center justify-content-between">
-                <Link to="/About">En savoir plus sur Luca Castello</Link> <i class="ri-arrow-right-s-line"></i>
+                <Link to="/About">En savoir plus sur Luca Castello</Link> <i className="ri-arrow-right-s-line"></i>
               </button>
 
 
@@ -92,14 +92,14 @@ const Home = () => {
               <div className="hero__service d-flex align-items-center gap-5 mt-5">
                 <p className="d-flex align-items-center gap-2">
                   <span className="shipping__icon">
-                    <i class="ri-car-line"></i>
+                    <i className="ri-car-line"></i>
                   </span> 
                   Livraison
                 </p>
 
                 <p className="d-flex align-items-center gap-2">
                   <span className="shipping__icon">
-                    <i class="ri-shield-check-line"></i>
+                    <i className="ri-shield-check-line"></i>
                   </span> 
                   Paiement 100% sécurisé
                 </p>
@@ -183,7 +183,7 @@ const Home = () => {
     <ListGroup className="mt-4">
       <ListGroupItem className="border-0 ps-0">
         <p className="choose__us-title d-flex align-items-center gap-2">
-          <i class="ri-checkbox-circle-line"></i> Des pâtisseries fraîches et savoureuses
+          <i className="ri-checkbox-circle-line"></i> Des pâtisseries fraîches et savoureuses
         </p>
         <p className="choose__us-desc">
           Préparées avec les meilleurs ingrédients pour garantir une saveur authentique et irrésistible.
@@ -192,7 +192,7 @@ const Home = () => {
 
       <ListGroupItem className="border-0 ps-0">
         <p className="choose__us-title d-flex align-items-center gap-2">
-          <i class="ri-checkbox-circle-line"></i> Un soutien de qualité
+          <i className="ri-checkbox-circle-line"></i> Un soutien de qualité
         </p>
         <p className="choose__us-desc">
           Nous sommes à votre écoute, prêts à répondre à vos besoins et à vous conseiller.
@@ -201,7 +201,7 @@ const Home = () => {
 
       <ListGroupItem className="border-0 ps-0">
         <p className="choose__us-title d-flex align-items-center gap-2">
-          <i class="ri-checkbox-circle-line"></i> Commandez de n'importe où
+          <i className="ri-checkbox-circle-line"></i> Commandez de n'importe où
         </p>
         <p className="choose__us-desc">
           Peu importe où vous êtes, nous vous apportons nos créations directement à votre porte.

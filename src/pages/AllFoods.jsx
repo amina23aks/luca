@@ -1,8 +1,9 @@
 import React, { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 
 import { Container, Row, Col } from "reactstrap";
 
-import products from "../assets/data/products.json";
+import products from "../lib/catalog";
 import ProductCard from "../components/UI/product-card/ProductCard";
 import ReactPaginate from "react-paginate";
 
@@ -11,13 +12,17 @@ import foodCategoryImg02 from "../assets/images/Tarte.png";
 import foodCategoryImg03 from "../assets/images/Viennoiserie.png";
 import foodCategoryImg04 from "../assets/images/Entremets.png";
 
-
 import "../styles/all-foods.css";
 import "../styles/pagination.css";
 
 const AllFoods = () => {
   const [searchTerm, setSearchTerm] = useState("");
-  const [category, setCategory] = useState("ALL");
+  const [params, setParams] = useSearchParams();
+  const category = (params.get("category") || "ALL").toUpperCase();
+  const setCategory = (value) => {
+    setPageNumber(0);
+    setParams(value === "ALL" ? {} : { category: value });
+  };
   const [pageNumber, setPageNumber] = useState(0);
 
   // Filter products by search term and category
@@ -35,7 +40,7 @@ const AllFoods = () => {
   const visitedPage = pageNumber * productPerPage;
   const displayPage = filteredProducts.slice(
     visitedPage,
-    visitedPage + productPerPage
+    visitedPage + productPerPage,
   );
 
   const pageCount = Math.ceil(filteredProducts.length / productPerPage);
@@ -55,7 +60,11 @@ const AllFoods = () => {
                 type="text"
                 placeholder="Je cherche...."
                 value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
+                aria-label="Search menu"
+                onChange={(e) => {
+                  setSearchTerm(e.target.value);
+                  setPageNumber(0);
+                }}
               />
               <span>
                 <i className="ri-search-line"></i>
@@ -102,14 +111,14 @@ const AllFoods = () => {
                 Viennoiserie
               </button>
               <button
-                  className={`d-flex align-items-center gap-2 ${
-                    category === "ENTREMETS" ? "foodBtnActive" : ""
-                  } `}
-                  onClick={() => setCategory("ENTREMETS")}
-                >
-                  <img src={foodCategoryImg04} alt="" />
-                  Entremets
-                </button>
+                className={`d-flex align-items-center gap-2 ${
+                  category === "ENTREMETS" ? "foodBtnActive" : ""
+                } `}
+                onClick={() => setCategory("ENTREMETS")}
+              >
+                <img src={foodCategoryImg04} alt="" />
+                Entremets
+              </button>
             </div>
           </Col>
 
@@ -122,13 +131,18 @@ const AllFoods = () => {
 
           {/* Pagination */}
           <div>
-            <ReactPaginate
-              pageCount={pageCount}
-              onPageChange={changePage}
-              previousLabel={"Prev"}
-              nextLabel={"Next"}
-              containerClassName="paginationBttns"
-            />
+            {pageCount > 0 ? (
+              <ReactPaginate
+                forcePage={pageNumber}
+                pageCount={pageCount}
+                onPageChange={changePage}
+                previousLabel={"Prev"}
+                nextLabel={"Next"}
+                containerClassName="paginationBttns"
+              />
+            ) : (
+              <p>No products match your search.</p>
+            )}
           </div>
         </Row>
       </Container>

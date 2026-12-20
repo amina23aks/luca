@@ -8,7 +8,7 @@ import { useSelector, useDispatch } from "react-redux";
 import { cartUiActions } from "../../store/shopping-cart/cartUiSlice";
 
 import "../../styles/header.css";
-import UserMenu from "../UI/UserMenu/UserMenu.jsx"
+import UserMenu from "../UI/UserMenu/UserMenu.jsx";
 const nav__links = [
   {
     display: "Home",
@@ -22,11 +22,7 @@ const nav__links = [
     display: "Menu",
     path: "/Menu",
   },
-  
-  {
-    display: "Cart",
-    path: "/cart",
-  },
+
   {
     display: "Contact",
     path: "/contact",
@@ -46,18 +42,12 @@ const Header = () => {
   };
 
   useEffect(() => {
-    window.addEventListener("scroll", () => {
-      if (
-        document.body.scrollTop > 80 ||
-        document.documentElement.scrollTop > 80
-      ) {
-        headerRef.current.classList.add("header__shrink");
-      } else {
-        headerRef.current.classList.remove("header__shrink");
-      }
-    });
-
-    return () => window.removeEventListener("scroll");
+    const onScroll = () => {
+      if (!headerRef.current) return;
+      headerRef.current.classList.toggle("header__shrink", window.scrollY > 80);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
@@ -87,21 +77,31 @@ const Header = () => {
 
           {/* ======== nav right icons ========= */}
           <div className="nav__right d-flex align-items-center gap-4">
-          <span className="favorite__icon">
-            <Link to="/Favorite">
-              <i className="ri-heart-line"></i> {/* Favorite Icon */}
-            </Link>
-          </span>
-            <span className="cart__icon" onClick={toggleCart}>
-            <i class="ri-shopping-bag-line"></i>
-              <span className="cart__badge">{totalQuantity}</span>
+            <span className="favorite__icon">
+              <Link to="/Favorite" aria-label="Favorites">
+                <i className="ri-heart-line"></i> {/* Favorite Icon */}
+              </Link>
             </span>
+            <button
+              type="button"
+              className="cart__icon nav-icon-button"
+              aria-label={`Open cart, ${totalQuantity} items`}
+              onClick={toggleCart}
+            >
+              <i className="ri-shopping-bag-line"></i>
+              <span className="cart__badge">{totalQuantity}</span>
+            </button>
 
             <UserMenu />
 
-            <span className="mobile__menu" onClick={toggleMenu}>
-              <i class="ri-menu-line"></i>
-            </span>
+            <button
+              type="button"
+              className="mobile__menu nav-icon-button"
+              aria-label="Toggle navigation"
+              onClick={toggleMenu}
+            >
+              <i className="ri-menu-line"></i>
+            </button>
           </div>
         </div>
       </Container>
