@@ -1,38 +1,80 @@
 import source from "../assets/data/products.json";
-
-// Duplicate records stay in source for owner review; aliases preserve old URLs.
+import refresh from "../assets/data/menu-refresh.json";
 export const aliases = { 21: "11", 35: "17", 36: "06", 38: "16" };
-export const products = source
-  .filter((p) => !aliases[p.id] && p.id !== "37")
-  .map((p) => ({
-    ...p,
-    // Legacy image02/image03 are different products, not alternative angles.
-    images: [p.image01],
-    category: ["02", "03", "04"].includes(p.id) ? "Gros-modèles" : p.category,
-    family: ["07", "08", "09", "18", "19", "23"].includes(p.id)
-      ? "tartes-individuelles"
-      : ["02", "03", "04"].includes(p.id)
-        ? "tartes-mystere"
-        : ["27", "28"].includes(p.id)
-          ? "macarons"
-          : ["31", "32"].includes(p.id)
-            ? "cheesecakes"
-            : p.id,
-  }));
+export const categories = [
+  "Gros-modèles",
+  "Tarte",
+  "Viennoiserie",
+  "Entremets",
+  "Macarons",
+  "Crèmes pâtissières",
+];
+export const collectionLabels = {
+  "tartes-classiques": "Tartes classiques",
+  "tartes-pistache": "Tartes à la pistache",
+  "tartes-framboise": "Tartes à la framboise",
+  "tartes-mystere-partage": "Tartes mystère à partager",
+  "tartes-mystere": "Tartes mystère individuelles",
+  macarons: "Gros macarons",
+  cheesecakes: "Cheesecakes",
+  "entremets-chocolat": "Entremets au chocolat",
+};
+function family(p) {
+  if (["07", "08"].includes(p.id)) return "tartes-classiques";
+  if (["09", "18", "47"].includes(p.id)) return "tartes-pistache";
+  if (["19", "23"].includes(p.id)) return "tartes-framboise";
+  if (["02", "03", "04"].includes(p.id)) return "tartes-mystere-partage";
+  if (p.id === "48") return "tartes-mystere";
+  if (["27", "28"].includes(p.id)) return "macarons";
+  if (["31", "32"].includes(p.id)) return "cheesecakes";
+  if (["33", "41", "44"].includes(p.id)) return "entremets-chocolat";
+  return p.id;
+}
+export const products = [
+  ...source.filter((p) => !aliases[p.id] && p.id !== "37"),
+  ...refresh.additions,
+]
+  .map((p) => {
+    const update = refresh.overrides[p.id] || {};
+    const item = { ...p, ...update };
+    if (["02", "03", "04"].includes(p.id)) item.category = "Gros-modèles";
+    item.family = family(item);
+    return {
+      ...item,
+      images: [item.image01],
+      familyLabel: collectionLabels[item.family] || item.category,
+      priceStatus: item.source ? "published" : "prototype",
+      priceSource: item.source || null,
+      priceCheckedAt: item.source ? refresh.checkedAt : null,
+    };
+  })
+  .sort(
+    (a, b) =>
+      categories.indexOf(a.category) - categories.indexOf(b.category) ||
+      a.family.localeCompare(b.family, "fr"),
+  );
 export const findProduct = (id) =>
   products.find((p) => p.id === (aliases[String(id)] || String(id)));
-export const variantsFor = (product) =>
-  product
+export const variantsFor = (p) =>
+  p
     ? products.filter(
-        (p) => p.family === product.family && p.category === product.category,
+        (other) => other.family === p.family && other.category === p.category,
       )
     : [];
-export const relatedFor = (product) =>
-  product
+export const relatedFor = (p) =>
+  p
     ? products
-        .filter((p) => p.category === product.category && p.id !== product.id)
+        .filter((other) => other.category === p.category && other.id !== p.id)
+        .sort(
+          (a, b) =>
+            Number(b.family === p.family) - Number(a.family === p.family),
+        )
         .slice(0, 4)
     : [];
 export const formatPrice = (value) =>
   `${new Intl.NumberFormat("fr-DZ").format(value)} DA`;
+export const priceLabel = (p) =>
+  p.priceStatus === "published"
+    ? "Prix publié · à confirmer en boutique"
+    : "Tarif prototype · non confirmé";
 export default products;

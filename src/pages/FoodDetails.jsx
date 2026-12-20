@@ -7,6 +7,7 @@ import {
   variantsFor,
   relatedFor,
   formatPrice,
+  priceLabel,
 } from "../lib/catalog";
 import { cartActions } from "../store/shopping-cart/cartSlice";
 import { favoritesActions } from "../store/favoritesSlice";
@@ -63,9 +64,11 @@ export default function FoodDetails() {
               <p className="product__price">
                 Price: <span>{formatPrice(product.price)}</span>
               </p>
+              <p className="product-price-status">{priceLabel(product)}</p>
+              <p className="product-family-label">{product.familyLabel}</p>
               {variants.length > 1 && (
                 <fieldset className="product-flavors">
-                  <legend>Choose a flavor</legend>
+                  <legend>Choose from this collection</legend>
                   <div className="product-flavor-options">
                     {variants.map((p) => (
                       <Link

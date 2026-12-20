@@ -1,112 +1,118 @@
-import React, { useRef, useEffect } from "react";
-
+import React, { useEffect, useRef, useState } from "react";
 import { Container } from "reactstrap";
-import logo from "../../assets/images/res-logo.png";
-import { NavLink, Link } from "react-router-dom";
+import { NavLink, Link, useLocation } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
-
+import logo from "../../assets/images/res-logo.png";
 import { cartUiActions } from "../../store/shopping-cart/cartUiSlice";
-
-import "../../styles/header.css";
 import UserMenu from "../UI/UserMenu/UserMenu.jsx";
-const nav__links = [
-  {
-    display: "Home",
-    path: "/home",
-  },
-  {
-    display: "About",
-    path: "/About",
-  },
-  {
-    display: "Menu",
-    path: "/Menu",
-  },
-
-  {
-    display: "Contact",
-    path: "/contact",
-  },
+import "../../styles/header.css";
+const links = [
+  ["Home", "/home"],
+  ["About", "/About"],
+  ["Menu", "/Menu"],
+  ["Contact", "/contact"],
 ];
-
-const Header = () => {
-  const menuRef = useRef(null);
-  const headerRef = useRef(null);
-  const totalQuantity = useSelector((state) => state.cart.totalQuantity);
-  const dispatch = useDispatch();
-
-  const toggleMenu = () => menuRef.current.classList.toggle("show__menu");
-
-  const toggleCart = () => {
-    dispatch(cartUiActions.toggle());
-  };
-
+export default function Header() {
+  const [open, setOpen] = useState(false),
+    [scrolled, setScrolled] = useState(false);
+  const toggleRef = useRef(null),
+    location = useLocation(),
+    dispatch = useDispatch();
+  const totalQuantity = useSelector((s) => s.cart.totalQuantity);
   useEffect(() => {
-    const onScroll = () => {
-      if (!headerRef.current) return;
-      headerRef.current.classList.toggle("header__shrink", window.scrollY > 80);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    setOpen(false);
+  }, [location.pathname, location.search]);
+  useEffect(() => {
+    const scroll = () => setScrolled(window.scrollY > 24);
+    scroll();
+    window.addEventListener("scroll", scroll, { passive: true });
+    return () => window.removeEventListener("scroll", scroll);
   }, []);
-
+  useEffect(() => {
+    if (!open) return;
+    const key = (e) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", key);
+    return () => document.removeEventListener("keydown", key);
+  }, [open]);
   return (
-    <header className="header" ref={headerRef}>
+    <header
+      className={"header luca-header" + (scrolled ? " header__shrink" : "")}
+    >
       <Container>
-        <div className="nav__wrapper d-flex align-items-center justify-content-between">
-          <div className="logo">
-            <img src={logo} alt="logo" />
-          </div>
-
-          {/* ======= menu ======= */}
-          <div className="navigation" ref={menuRef} onClick={toggleMenu}>
-            <div className="menu d-flex align-items-center gap-5">
-              {nav__links.map((item, index) => (
+        <div className="nav__wrapper">
+          <Link
+            className="luca-brand"
+            to="/home"
+            aria-label="Luca Castello home"
+          >
+            <img src={logo} alt="" width="54" height="54" />
+            <span>
+              Luca Castello<small>PÂTISSERIE ARTISANALE</small>
+            </span>
+          </Link>
+          <nav
+            id="main-navigation"
+            aria-label="Main navigation"
+            className={"navigation" + (open ? " navigation-open" : "")}
+          >
+            <div className="menu">
+              {links.map(([name, path]) => (
                 <NavLink
-                  to={item.path}
-                  key={index}
-                  className={(navClass) =>
-                    navClass.isActive ? "active__menu" : ""
-                  }
+                  key={path}
+                  to={path}
+                  onClick={() => setOpen(false)}
+                  className={({ isActive }) => (isActive ? "active__menu" : "")}
                 >
-                  {item.display}
+                  {name}
                 </NavLink>
               ))}
             </div>
-          </div>
-
-          {/* ======== nav right icons ========= */}
-          <div className="nav__right d-flex align-items-center gap-4">
-            <span className="favorite__icon">
-              <Link to="/Favorite" aria-label="Favorites">
-                <i className="ri-heart-line"></i> {/* Favorite Icon */}
-              </Link>
-            </span>
+          </nav>
+          <div className="nav__right">
+            <Link
+              className="nav-action favorite__icon"
+              to="/Favorite"
+              aria-label="Favorites"
+              title="Favorites"
+            >
+              <i className="ri-heart-line" aria-hidden="true" />
+            </Link>
             <button
+              className="nav-action cart__icon"
               type="button"
-              className="cart__icon nav-icon-button"
               aria-label={`Open cart, ${totalQuantity} items`}
-              onClick={toggleCart}
+              onClick={() => dispatch(cartUiActions.toggle())}
             >
-              <i className="ri-shopping-bag-line"></i>
-              <span className="cart__badge">{totalQuantity}</span>
+              <i className="ri-shopping-bag-line" aria-hidden="true" />
+              {totalQuantity > 0 && (
+                <span className="cart__badge" aria-hidden="true">
+                  {totalQuantity}
+                </span>
+              )}
             </button>
-
             <UserMenu />
-
             <button
+              className="nav-action mobile__menu"
+              ref={toggleRef}
               type="button"
-              className="mobile__menu nav-icon-button"
               aria-label="Toggle navigation"
-              onClick={toggleMenu}
+              aria-expanded={open}
+              aria-controls="main-navigation"
+              onClick={() => setOpen(!open)}
             >
-              <i className="ri-menu-line"></i>
+              <i
+                className={open ? "ri-close-line" : "ri-menu-3-line"}
+                aria-hidden="true"
+              />
             </button>
           </div>
         </div>
       </Container>
     </header>
   );
-};
-
-export default Header;
+}

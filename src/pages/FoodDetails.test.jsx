@@ -25,24 +25,24 @@ function mount(path) {
 }
 describe("product variant journey", () => {
   it("changes the complete identity and adds the selected flavour to the basket", () => {
-    const store = mount("/foods/09");
+    const store = mount("/foods/19");
     fireEvent.click(
-      screen.getByRole("link", { name: "Tarte framboise passion, 150 DA" }),
+      screen.getByRole("link", { name: "Tarte framboise chocolat, 150 DA" }),
     );
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "Tarte framboise passion",
+      "Tarte framboise chocolat",
     );
     expect(
-      screen.getByRole("img", { name: "Tarte framboise passion" }),
-    ).toHaveAttribute("src", "/images/product_2.7.jpg");
+      screen.getByRole("img", { name: "Tarte framboise chocolat" }),
+    ).toHaveAttribute("src", "/images/product_2.8.jpg");
     fireEvent.click(
       screen.getByRole("button", { name: "Add to Cart", exact: true }),
     );
     expect(store.getState().cart.cartItems[0]).toMatchObject({
-      id: "19",
-      title: "Tarte framboise passion",
+      id: "23",
+      title: "Tarte framboise chocolat",
       price: 150,
-      image01: "/images/product_2.7.jpg",
+      image01: "/images/product_2.8.jpg",
     });
   });
   it("renders a useful state for unknown products", () => {

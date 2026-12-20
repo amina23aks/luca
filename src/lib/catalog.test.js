@@ -12,12 +12,17 @@ describe("catalogue identity", () => {
   });
   it("keeps small tart variants separate from sharing-size tart variants", () => {
     expect(variantsFor(findProduct("09")).map((p) => p.id)).toEqual([
-      "07",
-      "08",
       "09",
       "18",
+      "47",
+    ]);
+    expect(variantsFor(findProduct("19")).map((p) => p.id)).toEqual([
       "19",
       "23",
+    ]);
+    expect(variantsFor(findProduct("07")).map((p) => p.id)).toEqual([
+      "07",
+      "08",
     ]);
     expect(variantsFor(findProduct("02")).map((p) => p.id)).toEqual([
       "02",

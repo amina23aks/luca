@@ -17,7 +17,7 @@ it("keeps original menu filters and resets pagination before switching categorie
   fireEvent.click(screen.getByRole("button", { name: "Tarte", exact: true }));
   expect(
     screen.getAllByRole("link", {
-      name: "Tarte citron meringuée",
+      name: "Tarte Citron Meringue",
       exact: true,
     })[0],
   ).toBeInTheDocument();

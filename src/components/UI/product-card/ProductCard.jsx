@@ -1,6 +1,7 @@
 import React from "react";
 import "../../../styles/product-card.css";
 import { Link } from "react-router-dom";
+import { formatPrice, priceLabel } from "../../../lib/catalog";
 import { useDispatch, useSelector } from "react-redux";
 import { cartActions } from "../../../store/shopping-cart/cartSlice";
 import { favoritesActions } from "../../../store/favoritesSlice";
@@ -39,8 +40,9 @@ const ProductCard = (props) => {
         <h5 className="product__title">
           <Link to={`/foods/${id}`}>{title}</Link>
         </h5>
+        <small className="product-price-status">{priceLabel(props.item)}</small>
         <div className="product__details">
-          <span className="product__price">{price}DA</span>
+          <span className="product__price">{formatPrice(price)}</span>
           <button
             className="favorite-btn"
             aria-label={`${favorite ? "Remove from favorites" : "Add to favorites"}: ${title}`}
