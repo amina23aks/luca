@@ -5,7 +5,7 @@ import { Container, Row, Col } from "reactstrap";
 
 import products from "../lib/catalog";
 import ProductCard from "../components/UI/product-card/ProductCard";
-import ReactPaginate from "react-paginate";
+import ReactPaginateModule from "react-paginate";
 
 import foodCategoryImg01 from "../assets/images/cake.png";
 import foodCategoryImg02 from "../assets/images/Tarte.png";
@@ -14,6 +14,9 @@ import foodCategoryImg04 from "../assets/images/Entremets.png";
 
 import "../styles/all-foods.css";
 import "../styles/pagination.css";
+
+// Support the package's CommonJS default export in development and Vite builds.
+const ReactPaginate = ReactPaginateModule.default ?? ReactPaginateModule;
 
 const AllFoods = () => {
   const [searchTerm, setSearchTerm] = useState("");
