@@ -48,7 +48,7 @@ it("preserves the original homepage and English navigation, removes only the Car
     "res.cloudinary.com/dxiwd3umo/image/upload/",
   );
   expect(screen.queryByRole("img", { name: "avatar" })).not.toBeInTheDocument();
-  expect(screen.getByText("Abdelkader. B")).toBeInTheDocument();
+  expect(screen.getAllByText("Abdelkader. B")[0]).toBeInTheDocument();
   expect(screen.queryByText("Une pause chocolatée")).not.toBeInTheDocument();
 });
 

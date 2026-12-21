@@ -55,3 +55,31 @@
     font-size: 0.95rem;
   }
 }
+
+.review-playback-controls {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: -8px;
+}
+.review-playback-controls button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid #ded1be;
+  background: #fbf8f2;
+  color: #744830;
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 0.75rem;
+  box-shadow: none;
+  transform: none;
+}
+.review-playback-controls button:hover {
+  background: #f1e7d8;
+  box-shadow: none;
+  transform: none;
+}
+.review-playback-controls button:focus-visible {
+  outline: 2px solid #744830;
+  outline-offset: 3px;
+}

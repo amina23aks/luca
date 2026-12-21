@@ -1,17 +1,51 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import ReactSlick from "react-slick";
 import reviews from "../../../assets/data/public-reviews.json";
 import "../../../styles/slider.css";
 const Slider = ReactSlick.default ?? ReactSlick;
 export default function TestimonialSlider() {
+  const [paused, setPaused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  useEffect(() => {
+    const preference = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    if (!preference) return;
+    const update = () => setReducedMotion(preference.matches);
+    update();
+    preference.addEventListener?.("change", update);
+    return () => preference.removeEventListener?.("change", update);
+  }, []);
   return (
     <div className="public-reviews" aria-label="Extraits d’avis publics">
+      {!reducedMotion && (
+        <div className="review-playback-controls">
+          <button
+            type="button"
+            aria-pressed={paused}
+            aria-label={
+              paused
+                ? "Reprendre le défilement des avis"
+                : "Mettre en pause le défilement des avis"
+            }
+            onClick={() => setPaused((value) => !value)}
+          >
+            <i
+              className={paused ? "ri-play-mini-line" : "ri-pause-mini-line"}
+              aria-hidden="true"
+            />
+            {paused ? "Reprendre" : "Pause"}
+          </button>
+        </div>
+      )}
       <Slider
         dots
         arrows={false}
-        infinite={false}
-        autoplay={false}
-        speed={350}
+        infinite
+        autoplay={!paused && !reducedMotion}
+        autoplaySpeed={5500}
+        pauseOnHover
+        pauseOnFocus
+        pauseOnDotsHover
+        speed={550}
         slidesToShow={1}
         slidesToScroll={1}
       >

@@ -9,15 +9,20 @@
   gap: 16px !important;
 }
 .home-hero-visual {
-  margin: 0 0 0 24px;
+  margin: 24px 0 0 24px;
+  padding: 10px;
+  border: 1px solid #eadfce;
+  border-radius: 20px;
+  background: #faf7f2;
 }
 .home-hero-visual img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: 140px 12px 12px 12px;
+  aspect-ratio: auto;
+  max-height: 510px;
+  object-fit: contain;
+  border-radius: 12px;
   background: #eee5d8;
 }
 .home-hero-visual figcaption,
@@ -59,15 +64,20 @@
   height: 100%;
 }
 .home-testimonial-visual {
-  margin: 0 0 0 32px;
+  margin: 24px 0 0 32px;
+  padding: 10px;
+  border: 1px solid #eadfce;
+  border-radius: 20px;
+  background: #faf7f2;
 }
 .home-testimonial-visual img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: 12px 100px 12px 12px;
+  aspect-ratio: auto;
+  max-height: 510px;
+  object-fit: contain;
+  border-radius: 12px;
   background: #eee5d8;
 }
 .product-price-context {
@@ -85,7 +95,7 @@
     margin: 28px 0 0;
   }
   .home-hero-visual img {
-    border-radius: 80px 12px 12px 12px;
+    border-radius: 12px;
   }
   .home-menu-heading {
     align-items: start;
