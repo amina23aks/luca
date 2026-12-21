@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { SiTiktok } from "react-icons/si";
 import logo from "../../assets/images/res-logo.png";
 import "../../styles/footer.css";
 export default function Footer() {
@@ -13,9 +14,6 @@ export default function Footer() {
             <p>
               Un univers de pâtisseries, de textures et de moments gourmands.
             </p>
-            <span className="footer-demo-tag">
-              Prototype Front-end indépendant
-            </span>
           </div>
           <div>
             <h2>Boutique & livraison</h2>
@@ -71,15 +69,19 @@ export default function Footer() {
               >
                 <i className="ri-facebook-line" aria-hidden="true" />
               </a>
+              <a
+                href="https://www.tiktok.com/@lucascastellodz"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="TikTok Lucas Castello"
+              >
+                <SiTiktok aria-hidden="true" />
+              </a>
             </div>
           </div>
         </div>
         <div className="luca-footer-bottom">
-          <p>
-            Projet de démonstration sans affiliation officielle. Aucun achat,
-            paiement ou message n’est transmis par les formulaires.
-          </p>
-          <p>© {new Date().getFullYear()} · Réalisé par Amina et Abdelhak.</p>
+          <p>© {new Date().getFullYear()} · Réalisé par Amina.</p>
         </div>
       </div>
     </footer>

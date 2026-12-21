@@ -30,15 +30,6 @@
 .luca-footer-brand p {
   max-width: 29ch;
 }
-.footer-demo-tag {
-  display: inline-block;
-  border: 1px solid #ceae83;
-  padding: 5px 9px;
-  border-radius: 5px;
-  font-size: 0.6rem;
-  color: #8b6540;
-  letter-spacing: 0.025em;
-}
 .luca-footer ul {
   list-style: none;
   margin: 0;

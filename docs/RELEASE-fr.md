@@ -10,27 +10,19 @@ La branche de revue est feat/catalog-auth-docker dans amina23aks/luca. Le projet
 - Faire passer les tests, le build, l’audit et le test de démarrage Docker.
 - Obtenir les photos et informations approuvées si le projet devient un véritable site de marque.
 
-## Garde de Preview
+## Publication autorisée
 
-vercel.json utilise actuellement la commande :
-
-```sh
-node scripts/vercel-preview-only.mjs && npm run build
-```
-
-Le script refuse un build lorsque VERCEL_ENV n’est pas preview. Il évite une publication Production accidentelle pendant la revue.
-
-**Lors de la décision explicite de publier**, préparer un commit de publication qui remplace uniquement buildCommand dans vercel.json par :
+La publication de cette version a été demandée explicitement par la propriétaire du dépôt. La commande de construction dans vercel.json est désormais :
 
 ```json
 "buildCommand": "npm run build"
 ```
 
-Conserver framework, outputDirectory, les règles SPA et les en-têtes de sécurité. Ne pas seulement supprimer vercel.json. Garder la sortie build, pas dist, et Node.js 24.
+Les réglages Vite, le dossier de sortie build, les routes SPA et les en-têtes de sécurité sont conservés. Le projet reste une démonstration Front-end : la publication ne configure pas de commandes, paiements ou comptes réels.
 
-Relire ce commit et le Preview, puis fusionner la PR dans main du dépôt amina23aks/luca. Si le projet Vercel luca est configuré avec main comme branche Production, son intégration Git déclenchera la publication. Vérifier le SHA et l’état READY dans ce même projet.
+Après validation des tests et du Preview, fusionner la PR dans main du dépôt amina23aks/luca. L’intégration Git du projet Vercel luca publie la branche Production main. Vérifier le SHA, l’état READY et le domaine existant luca-eight-phi.vercel.app. Ne pas créer un autre projet Vercel.
 
-Ce document explique l’étape future ; les changements de cette revue ne retirent pas le garde et ne publient pas sur Production.
+Pour les modifications suivantes, travailler sur une branche de revue puis publier depuis main après vérification.
 
 ## Récupérer le code sur le PC
 

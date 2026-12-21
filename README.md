@@ -4,18 +4,18 @@ Un prototype de catalogue pâtissier et de parcours e-commerce, développé avec
 
 **Projet indépendant de portfolio. Aucune affiliation officielle avec la marque. Aucun paiement, commande ou message n’est envoyé par cette version.**
 
-[![Build, tests et Docker](https://github.com/amina23aks/luca/actions/workflows/checks.yml/badge.svg?branch=feat%2Fcatalog-auth-docker)](https://github.com/amina23aks/luca/actions/workflows/checks.yml)
+[![Build, tests et Docker](https://github.com/amina23aks/luca/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/amina23aks/luca/actions/workflows/checks.yml)
 
-[Prévisualisation Vercel](https://luca-git-feat-catalog-auth-docker-amina23aks-projects.vercel.app/home) · [Administration démo](https://luca-git-feat-catalog-auth-docker-amina23aks-projects.vercel.app/admin-demo) · [Guide Docker en arabe](docs/DOCKER-ar.md)
+[Site Vercel](https://luca-eight-phi.vercel.app/home) · [Administration démo](https://luca-eight-phi.vercel.app/admin-demo) · [Guide Docker en arabe](docs/DOCKER-ar.md)
 
-> Ces liens suivent la branche de revue feat/catalog-auth-docker. L’accès Vercel peut demander une connexion. Le domaine Production peut présenter une version antérieure tant que la revue n’a pas été fusionnée.
+> Le domaine ci-dessus appartient au projet Vercel existant luca. La publication sert une démonstration Front-end ; elle n’active pas de backend.
 
 ## Ce que l’on peut essayer
 
 - Parcourir les catégories, rechercher un produit et filtrer par famille de saveurs.
 - Choisir une variante et retrouver ensemble sa photo, son nom, son prix et son contenu dans le panier.
 - Gérer les quantités, les favoris et une sélection conservée dans le navigateur.
-- Consulter un récapitulatif de commande avec photos, sous-total et wilaya algérienne. Les frais de livraison restent « À confirmer ».
+- Consulter un récapitulatif de commande avec photos, sous-total et wilaya algérienne. La livraison utilise des tarifs de démonstration fixes : Alger 400 DA, Blida/Boumerdès/Tipaza 600 DA, autres wilayas 800 DA. Ils ne sont pas confirmés par la boutique.
 - Découvrir huit produits sur Home, des photos sourcées et de courts extraits d’avis publics avec leur source.
 - Utiliser une administration locale : ajouter ou modifier un produit, importer sa photo, créer une catégorie, organiser une collection, masquer ou restaurer un article.
 - Exporter puis importer les essais du catalogue sous forme de sauvegarde JSON.
@@ -145,9 +145,9 @@ Les photos distantes dépendent de leur hébergeur et disposent d’images de re
 
 ## Publication
 
-Cette branche conserve un garde **Vercel Preview uniquement**. Une construction Vercel Production est refusée intentionnellement avant la compilation.
+La commande Vercel est **npm run build**. La publication Production a été autorisée par la propriétaire du projet ; les routes SPA et les en-têtes de sécurité sont conservés.
 
-Le projet Vercel existant s’appelle **luca**. Aucune création d’un deuxième projet n’est nécessaire. Pour préparer une publication, suivre [RELEASE-fr.md](docs/RELEASE-fr.md) : revue de la démo, décision de publication, adaptation explicite du build puis fusion. Docker ne pousse pas le code sur GitHub et ne publie pas automatiquement sur Vercel.
+Le projet Vercel existant s’appelle **luca**. Aucune création d’un deuxième projet n’est nécessaire. Pour préparer une publication, suivre [RELEASE-fr.md](docs/RELEASE-fr.md) : validation de la démo, fusion vers main puis vérification du déploiement. Docker ne pousse pas le code sur GitHub et ne publie pas automatiquement sur Vercel.
 
 ## Crédits
 

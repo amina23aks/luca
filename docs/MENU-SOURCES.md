@@ -20,9 +20,9 @@ New photos are AI-assisted background-removal edits of the published product pho
 - opera: https://tablebeep.com/public-image.php?id=3322&v=ad80a3f9
 - magnum-white: https://tablebeep.com/public-image.php?id=3324&v=832a6d18
 
-Delivery rates are not supplied. deliveryRates is intentionally empty; selecting an Algerian wilaya never invents a fee or confirms coverage. Unknown delivery stays “À confirmer”; the displayed subtotal excludes shipping. Pickup has no shipping charge. Checkout remains a frontend demonstration and does not send a real order, personal details or payment.
+No shop-confirmed delivery rates were supplied. At the repository owner’s explicit request, the prototype uses fixed placeholder DA rates: Alger (16) 400; Blida (09), Boumerdès (35), Tipaza (42) 600; other listed wilayas 800. These are demo estimates, not claims about shop fees or delivery coverage. The selected fee is included in the estimated total; an unselected or invalid wilaya remains “À confirmer”. Pickup has no shipping charge. Checkout remains a frontend demonstration and does not send a real order, personal details or payment.
 
-The existing Vercel Preview-only guard remains in place. Do not merge or promote without a separate release decision.
+The repository owner has explicitly requested publication in the existing luca Vercel project. The Vercel build command now supports Production; this does not activate a backend or real ordering.
 
 ## Homepage revision — 21 December 2026
 
@@ -31,3 +31,5 @@ The existing Vercel Preview-only guard remains in place. Do not merge or promote
 - Corrected the erroneous Gros-modèles override on Mystère tarts 02–04; all Mystère flavours now belong to Tarte. Original raw product records and URLs remain intact.
 - Hero and testimonial visuals in public/images/home are AI-assisted ambiance compositions using the sourced product cutouts above. They are not actual boutique photographs. Visible captions disclose this; no customer/retail location is fabricated.
 - Additional comparison source: https://hbconnect.marcadz.com/lapatisserielucascastello3 (retrieved 2026-12-21). Recipes, availability and actual shop prices require confirmation.
+
+TikTok footer link: https://www.tiktok.com/@lucascastellodz — account URL supplied by the repository owner for this publication.

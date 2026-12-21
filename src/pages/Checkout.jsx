@@ -111,7 +111,7 @@ export default function Checkout() {
                   />
                   <span>
                     <strong>Delivery</strong>
-                    <small>Fee and coverage to confirm</small>
+                    <small>Temporary demo fee by wilaya</small>
                   </span>
                   <i className="ri-truck-line" aria-hidden="true" />
                 </label>
@@ -132,17 +132,7 @@ export default function Checkout() {
               </fieldset>
               {mode === "delivery" ? (
                 <div className="checkout-fields">
-                  <label>
-                    Country
-                    <select
-                      name="country"
-                      autoComplete="country-name"
-                      defaultValue="DZ"
-                    >
-                      <option value="DZ">Algérie</option>
-                    </select>
-                  </label>
-                  <label>
+                  <label className="checkout-full">
                     Wilaya
                     <select
                       name="wilaya"
@@ -179,9 +169,10 @@ export default function Checkout() {
                     />
                   </label>
                   <p className="checkout-full checkout-delivery-note">
-                    Delivery availability and the final fee will be confirmed
-                    for your address. Selecting a wilaya does not confirm
-                    delivery coverage.
+                    Temporary demo rates: Alger 400 DA; Blida, Boumerdès and
+                    Tipaza 600 DA; other wilayas 800 DA. These are not confirmed
+                    shop prices. Availability and the final fee need
+                    confirmation.
                   </p>
                 </div>
               ) : (
@@ -278,7 +269,9 @@ export default function Checkout() {
                   <dd>{formatPrice(subtotal)}</dd>
                 </div>
                 <div>
-                  <dt>{mode === "pickup" ? "Pickup" : "Delivery"}</dt>
+                  <dt>
+                    {mode === "pickup" ? "Pickup" : "Delivery (demo estimate)"}
+                  </dt>
                   <dd>
                     {shipping === null ? "À confirmer" : formatPrice(shipping)}
                   </dd>
@@ -288,7 +281,7 @@ export default function Checkout() {
                 <span>
                   {total === null
                     ? "Total before delivery"
-                    : prototype
+                    : prototype || mode === "delivery"
                       ? "Estimated total"
                       : "Total"}
                 </span>
@@ -297,6 +290,12 @@ export default function Checkout() {
               {shipping === null && (
                 <p className="checkout-total-note">
                   The delivery fee is not included yet.
+                </p>
+              )}
+              {mode === "delivery" && shipping !== null && (
+                <p className="checkout-total-note">
+                  Includes a temporary delivery estimate, not a confirmed shop
+                  quote.
                 </p>
               )}
               {prototype && (

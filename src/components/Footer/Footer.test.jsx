@@ -3,13 +3,12 @@ import { it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import Footer from "./Footer";
-it("makes the independent prototype status clear and avoids invented contact or opening-hour claims", () => {
+it("keeps the requested author credit and avoids invented contact or opening-hour claims", () => {
   render(
     <MemoryRouter>
       <Footer />
     </MemoryRouter>,
   );
-  expect(screen.getByText(/sans affiliation officielle/)).toBeInTheDocument();
   expect(
     screen.getByRole("link", { name: /Administration démo/ }),
   ).toHaveAttribute("href", "/admin-demo");
@@ -21,5 +20,13 @@ it("makes the independent prototype status clear and avoids invented contact or 
   expect(
     screen.queryByText("lucascastello69500@gmail.com"),
   ).not.toBeInTheDocument();
-  expect(screen.getByText(/Amina et Abdelhak/)).toBeInTheDocument();
+  expect(screen.getByText(/Réalisé par Amina\./)).toBeInTheDocument();
+  expect(
+    screen.getByRole("link", { name: "TikTok Lucas Castello" }),
+  ).toHaveAttribute("href", "https://www.tiktok.com/@lucascastellodz");
+  expect(
+    screen.queryByText(
+      /Abdelhak|Prototype Front-end indépendant|sans affiliation officielle/,
+    ),
+  ).not.toBeInTheDocument();
 });

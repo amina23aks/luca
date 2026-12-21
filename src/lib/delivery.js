@@ -75,7 +75,14 @@ export const wilayas = names.map((name, i) => ({
   code: String(i + 1).padStart(2, "0"),
   name,
 }));
-export const deliveryRates = {}; // Only populate with the shop's confirmed DA rates.
+// Owner-requested placeholder fees for this frontend prototype, not shop quotes.
+// Keep them deterministic: totals must never change randomly between renders.
+export const deliveryRates = Object.fromEntries(
+  wilayas.map(({ code }) => [
+    code,
+    code === "16" ? 400 : ["09", "35", "42"].includes(code) ? 600 : 800,
+  ]),
+);
 export function deliveryQuote(mode, wilaya, rates = deliveryRates) {
   if (mode === "pickup") return 0;
   if (mode !== "delivery" || !wilayas.some((w) => w.code === wilaya))
