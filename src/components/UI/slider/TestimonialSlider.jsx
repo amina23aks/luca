@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import ReactSlick from "react-slick";
 import reviews from "../../../assets/data/public-reviews.json";
 import "../../../styles/slider.css";
 const Slider = ReactSlick.default ?? ReactSlick;
 export default function TestimonialSlider() {
+  const sliderRef = useRef(null);
   const [paused, setPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   useEffect(() => {
@@ -14,6 +15,10 @@ export default function TestimonialSlider() {
     preference.addEventListener?.("change", update);
     return () => preference.removeEventListener?.("change", update);
   }, []);
+  useEffect(() => {
+    if (paused || reducedMotion) sliderRef.current?.slickPause();
+    else sliderRef.current?.slickPlay();
+  }, [paused, reducedMotion]);
   return (
     <div className="public-reviews" aria-label="Extraits d’avis publics">
       {!reducedMotion && (
@@ -37,6 +42,7 @@ export default function TestimonialSlider() {
         </div>
       )}
       <Slider
+        ref={sliderRef}
         dots
         arrows={false}
         infinite
