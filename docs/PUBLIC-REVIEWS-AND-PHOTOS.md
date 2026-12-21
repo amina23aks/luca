@@ -8,14 +8,14 @@ The testimonials are a curated selection of brief public excerpts, not reviews c
 
 No review text was invented or rewritten as a quotation. Only short excerpts are reproduced. Dates missing from exact source data are omitted. The slider is manual, with no automatic rotation.
 
-The hero and testimonial images now display original unaltered merchant menu photographs, rather than the earlier AI compositions:
+The hero and testimonial images display original photos of Lucas Castello published on its Restos.dz listing, rather than AI ambiance compositions. The hero shows a selection of tarts in the shop; the testimonial image shows raspberry tarts. Keep the original 4:3 photo framing instead of an extra square crop.
 
-- Trianon hero: https://tablebeep.com/public-image.php?id=3315&v=6d2e39b1
-- Pistachio / milk-chocolate tart alongside reviews: https://tablebeep.com/public-image.php?id=3319&v=4498206d
-- Merchant menu / attribution: https://tablebeep.com/menu/la-patisserie-par-lucas-castello
+- Listing and attribution: https://www.restosdz.com/restaurant/lucas-castello_2
+- Hero: https://res.cloudinary.com/dxiwd3umo/image/upload/t_Restos-dz%2Cf_auto%2Cq_auto%2Cw_800%2Ch_600%2Cc_fill/v1728781012/3_g7rlez.jpg
+- Reviews photo: https://res.cloudinary.com/dxiwd3umo/image/upload/t_Restos-dz%2Cf_auto%2Cq_auto%2Cw_800%2Ch_600%2Cc_fill/v1728781011/2_zlfz0w.jpg
 
-Images are loaded from the source host with no-referrer. Both Vercel and Docker image policies allow that exact host; other script, connection and frame policies are unchanged. Availability therefore depends on that host. A source-load failure falls back to an existing original product image in the repository (no AI ambiance). Source links remain visible. Before a commercial handover the shop should provide its approved original files for self-hosting. Previously generated files are retained in Git history/project assets but are no longer used on Home.
+Photos load from the published host with no-referrer. Both Vercel and Docker image policies allow the specific Cloudinary tenant upload path; script, connection and frame policies are unchanged. Availability depends on that host. A source-load failure falls back to an existing original tart image in the repository. Before a commercial handover, the shop should provide approved originals for self-hosting. Previously generated ambiance files are no longer used on Home.
 
-Account decorations use two existing original product images; they do not introduce fabricated products. Decoration is non-interactive, hidden on narrower viewports, and its motion is disabled for prefers-reduced-motion. Login/register backend logic remains unchanged. The unconfigured-account notice remains visible.
+Account decoration now uses four existing transparent product cutouts: Trianon, Magnum White, Dulcey Mangue Passion and Mystère Chocolat. These are the previously documented background-removal edits of merchant product photographs, not newly invented cakes. They are non-interactive and arranged around the 440px centered card. Decoration is hidden on narrower viewports and motion is disabled for prefers-reduced-motion. Login/register backend logic is unchanged; the unconfigured-account notice remains visible.
 
 Home now features eight products and one centered brown menu link below them. The hero uses one brown menu link, removes the unsupported secure-payment claim, and says delivery conditions require boutique confirmation. Benefit icons now depict pastry, takeaway bag and morning freshness.

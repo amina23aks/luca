@@ -51,12 +51,22 @@ export default function AuthForm({ mode = "login" }) {
       <div className="auth-pastry-decor" aria-hidden="true">
         <img
           className="auth-floating-pastry pastry-one"
-          src="/images/product_2.6.jpg"
+          src="/images/menu/trianon.png"
           alt=""
         />
         <img
           className="auth-floating-pastry pastry-two"
-          src="/images/product_6.7.jpg"
+          src="/images/menu/magnum-white.png"
+          alt=""
+        />
+        <img
+          className="auth-floating-pastry pastry-three"
+          src="/images/menu/dulcey-mangue-passion.png"
+          alt=""
+        />
+        <img
+          className="auth-floating-pastry pastry-four"
+          src="/images/menu/mystere-chocolat.png"
           alt=""
         />
         <span className="auth-decor-ring ring-one" />

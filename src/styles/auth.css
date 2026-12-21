@@ -161,21 +161,36 @@
 }
 .auth-floating-pastry {
   position: absolute;
-  width: clamp(120px, 15vw, 205px);
-  height: 205px;
+  width: clamp(145px, 14vw, 185px);
+  height: 185px;
   object-fit: contain;
-  mix-blend-mode: multiply;
-  animation: pastry-float 7s ease-in-out infinite;
+  filter: drop-shadow(0 18px 16px #623b2517);
+  animation: pastry-float 8s ease-in-out infinite;
 }
 .pastry-one {
-  top: 15%;
-  left: max(4%, calc(50% - 490px));
-  transform: rotate(-14deg);
+  top: 7%;
+  left: calc(50% - 475px);
+  transform: rotate(-12deg);
 }
 .pastry-two {
-  bottom: 17%;
-  right: max(4%, calc(50% - 490px));
-  animation-delay: -3.5s;
+  top: 9%;
+  right: calc(50% - 480px);
+  width: clamp(165px, 17vw, 220px);
+  transform: rotate(10deg);
+  animation-delay: -2s;
+}
+.pastry-three {
+  bottom: 8%;
+  left: calc(50% - 450px);
+  width: clamp(135px, 13vw, 170px);
+  transform: rotate(8deg);
+  animation-delay: -4s;
+}
+.pastry-four {
+  bottom: 7%;
+  right: calc(50% - 460px);
+  transform: rotate(-9deg);
+  animation-delay: -6s;
 }
 .auth-decor-ring {
   position: absolute;

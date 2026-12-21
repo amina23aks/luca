@@ -89,17 +89,17 @@ const Home = () => {
             <Col lg="6" md="6">
               <figure className="hero__img home-hero-visual">
                 <SourcePhoto
-                  src="https://tablebeep.com/public-image.php?id=3315&v=6d2e39b1"
-                  fallback="/images/product_01.7.jpg"
-                  alt="Trianon Lucas Castello photographié sur une assiette"
-                  width="900"
-                  height="1200"
+                  src="https://res.cloudinary.com/dxiwd3umo/image/upload/t_Restos-dz%2Cf_auto%2Cq_auto%2Cw_800%2Ch_600%2Cc_fill/v1728781012/3_g7rlez.jpg"
+                  fallback="/images/product_2.5.jpg"
+                  alt="Pâtisseries Lucas Castello, photo de présentation dans le magasin"
+                  width="800"
+                  height="600"
                   fetchPriority="high"
                 />
                 <figcaption>
-                  Photo du menu Lucas Castello ·{" "}
+                  Lucas Castello · Photo publiée sur Restos.dz ·{" "}
                   <a
-                    href="https://tablebeep.com/menu/la-patisserie-par-lucas-castello"
+                    href="https://www.restosdz.com/restaurant/lucas-castello_2"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -262,17 +262,17 @@ const Home = () => {
             <Col lg="6" md="6">
               <figure className="home-testimonial-visual">
                 <SourcePhoto
-                  src="https://tablebeep.com/public-image.php?id=3319&v=4498206d"
-                  fallback="/images/product_2.6.jpg"
-                  alt="Tarte pistache chocolat au lait Lucas Castello, photo du menu"
-                  width="900"
-                  height="1200"
+                  src="https://res.cloudinary.com/dxiwd3umo/image/upload/t_Restos-dz%2Cf_auto%2Cq_auto%2Cw_800%2Ch_600%2Cc_fill/v1728781011/2_zlfz0w.jpg"
+                  fallback="/images/product_2.8.jpg"
+                  alt="Tarte à la framboise Lucas Castello"
+                  width="800"
+                  height="600"
                   loading="lazy"
                 />
                 <figcaption>
-                  Photo du menu Lucas Castello ·{" "}
+                  Lucas Castello · Photo publiée sur Restos.dz ·{" "}
                   <a
-                    href="https://tablebeep.com/menu/la-patisserie-par-lucas-castello"
+                    href="https://www.restosdz.com/restaurant/lucas-castello_2"
                     target="_blank"
                     rel="noopener noreferrer"
                   >

@@ -15,7 +15,7 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: 140px 12px 12px 12px;
   background: #eee5d8;
@@ -65,7 +65,7 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: 12px 100px 12px 12px;
   background: #eee5d8;
@@ -160,10 +160,10 @@
   height: 24px;
 }
 .home-hero-visual img {
-  object-position: center 66%;
+  object-position: center;
 }
 .home-testimonial-visual img {
-  object-position: center 68%;
+  object-position: center;
 }
 .home-hero-visual a,
 .home-testimonial-visual a {

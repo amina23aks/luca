@@ -45,7 +45,7 @@ it("preserves the original homepage and English navigation, removes only the Car
   expect(screen.getByText("Livraison disponible")).toBeInTheDocument();
   expect(container.querySelector('.home-hero a[href="/About"]')).toBeNull();
   expect(container.querySelector(".home-hero img").src).toContain(
-    "tablebeep.com/public-image.php",
+    "res.cloudinary.com/dxiwd3umo/image/upload/",
   );
   expect(screen.queryByRole("img", { name: "avatar" })).not.toBeInTheDocument();
   expect(screen.getByText("Abdelkader. B")).toBeInTheDocument();
