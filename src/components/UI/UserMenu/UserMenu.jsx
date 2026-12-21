@@ -1,89 +1,86 @@
-// src/components/UI/user-menu/UserMenu.jsx
-import React, { useState, useRef, useEffect } from 'react';
-import './../../../styles/user-menu.css';
-
-const UserMenu = () => {
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const dropdownRef = useRef(null);
-
-  // Check if user is logged in when component mounts
+import React, { useState, useRef, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { useAuth } from "../../AuthContext/AuthContext";
+import "../../../styles/user-menu.css";
+export default function UserMenu() {
+  const { user, loading, logout } = useAuth();
+  const [open, setOpen] = useState(false),
+    [error, setError] = useState(""),
+    [busy, setBusy] = useState(false);
+  const ref = useRef(null);
+  const trigger = useRef(null);
+  const location = useLocation();
   useEffect(() => {
-    const user = localStorage.getItem('user');
-    if (user) {
-      setIsLoggedIn(true);
+    setOpen(false);
+  }, [location.pathname]);
+  useEffect(() => {
+    function outside(e) {
+      if (ref.current && !ref.current.contains(e.target)) setOpen(false);
     }
-  }, []);
-
-  // Handle click outside dropdown to close it
-  useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
-        setIsDropdownOpen(false);
+    function escape(e) {
+      if (e.key === "Escape") {
+        setOpen(false);
+        trigger.current?.focus();
       }
+    }
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("keydown", escape);
     };
-
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
-
-  const toggleDropdown = () => {
-    setIsDropdownOpen(!isDropdownOpen);
-  };
-
-  const handleLogout = () => {
-    localStorage.removeItem('user');
-    setIsLoggedIn(false);
-    setIsDropdownOpen(false);
-    window.location.href = '/login';
-  };
-
-  const navigateToLogin = () => {
-    window.location.href = '/login';
-  };
-
   return (
-    <div className="user-menu" ref={dropdownRef}>
-      <span className="user-icon" onClick={toggleDropdown}>
-        <i className="ri-user-line"></i>
-      </span>
-
-      {isDropdownOpen && (
-        <div className="dropdown-content">
-          {isLoggedIn ? (
-            <>
-              <div className="user-info">
-                <span className="welcome-text">
-                  Welcome, {JSON.parse(localStorage.getItem('user'))?.name || 'User'}
-                </span>
-              </div>
-              <div className="dropdown-items">
-                <button onClick={() => window.location.href = '/profile'}>
-                  <i className="ri-user-settings-line"></i>
-                  Profile
+    <div className="user-menu" ref={ref}>
+      <button
+        ref={trigger}
+        type="button"
+        className="user-icon icon-button"
+        aria-label="My account"
+        aria-expanded={open}
+        aria-controls="account-panel"
+        onClick={() => setOpen(!open)}
+      >
+        <i className="ri-user-line" aria-hidden="true" />
+      </button>
+      {open && (
+        <div id="account-panel" className="dropdown-content">
+          <div className="dropdown-items">
+            {loading ? (
+              <p>Loading…</p>
+            ) : user ? (
+              <>
+                <p className="user-info">
+                  Welcome, {user.user_metadata?.display_name || "Customer"}
+                </p>
+                <Link to="/Favorite">Favorites</Link>
+                <button
+                  disabled={busy}
+                  onClick={async () => {
+                    setBusy(true);
+                    try {
+                      await logout();
+                      setOpen(false);
+                    } catch (e) {
+                      setError(e.message);
+                    } finally {
+                      setBusy(false);
+                    }
+                  }}
+                >
+                  Log out
                 </button>
-                <button onClick={handleLogout} className="logout-btn">
-                  <i className="ri-logout-box-line"></i>
-                  Disconnect
-                </button>
-              </div>
-            </>
-          ) : (
-            <div className="dropdown-items">
-              <button onClick={navigateToLogin}>
-                <i className="ri-login-box-line"></i>
-                Login
-              </button>
-              <button onClick={() => window.location.href = '/register'}>
-                <i className="ri-user-add-line"></i>
-                Register
-              </button>
-            </div>
-          )}
+              </>
+            ) : (
+              <>
+                <Link to="/login">Login</Link>
+                <Link to="/register">Register</Link>
+              </>
+            )}
+            {error && <p role="alert">{error}</p>}
+          </div>
         </div>
       )}
     </div>
   );
-};
-
-export default UserMenu;
+}

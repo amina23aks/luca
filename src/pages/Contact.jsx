@@ -1,7 +1,8 @@
-import React from "react";
+import React, { useState } from "react";
 import "../styles/Contact.css";
 
 const Contact = () => {
+  const [notice, setNotice] = useState("");
   return (
     <div className="contact-container">
       {/* Right Section (Contact Form) */}
@@ -9,9 +10,19 @@ const Contact = () => {
         <h2>Contact Us</h2>
         <p>
           Hi, need help? Use the form below or email us at{" "}
-          <a href="mailto:lucascastello69500@gmail.com">lucascastello69500@gmail.com</a>
+          <a href="mailto:lucascastello69500@gmail.com">
+            lucascastello69500@gmail.com
+          </a>
         </p>
-        <form>
+        {notice && <p role="status">{notice}</p>}
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            setNotice(
+              "This demo form is not connected. No message has been sent.",
+            );
+          }}
+        >
           <div className="input-container">
             <input type="text" id="name" required />
             <label htmlFor="name">Name</label>

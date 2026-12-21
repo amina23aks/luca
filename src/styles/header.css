@@ -1,174 +1,215 @@
-.header {
+.luca-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
   width: 100%;
-  height: 100px;
-  line-height: 100px;
-  background-color: #fff;
-  
+  background: #fffffffa;
+  border-bottom: 1px solid #ece5db;
+  transition: box-shadow 0.2s;
 }
-
-.relative {
+.luca-header.header__shrink {
+  box-shadow: 0 6px 28px #3923140a;
+}
+.luca-header .nav__wrapper {
   position: relative;
+  min-height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
 }
-
-.absolute {
-  position: absolute;
-  z-index: 50;
+.luca-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #754b33;
+  flex-shrink: 0;
+  text-decoration: none;
 }
-
-.cursor-pointer {
-  cursor: pointer;
+.luca-brand:hover {
+  color: #754b33;
 }
-
-.logo {
-  text-align: left;
-}
-.logo img {
-  width: calc(77% - 60%);
+.luca-brand img {
+  width: 54px;
+  height: 54px;
   object-fit: contain;
-  margin-top: 0px;
 }
-
-.logo h5 {
+.luca-brand > span {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+}
+.luca-brand small {
+  display: block;
+  font-size: 8px;
+  letter-spacing: 1.8px;
+  margin-top: 6px;
+  font-weight: 500;
+}
+.luca-header .menu {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.luca-header .menu a {
+  padding: 11px 18px;
+  border-radius: 99px;
+  font-size: 14px;
   font-weight: 600;
-  font-size: 1rem;
-  color: #212245;
-  margin-top: -40px;
-  margin-bottom: 0;
+  color: #403b36;
+  text-decoration: none;
+  transition:
+    background 0.18s,
+    color 0.18s;
 }
-
-.menu a {
-  font-weight: 600;
-  font-size: 1rem;
-  color: #212245;
-  transition: 0.3s;
+.luca-header .menu a:hover {
+  background: #faf6ef;
+  color: #754b33;
 }
-
-.menu a:hover {
-  color: #c99b10;
+.luca-header .menu .active__menu {
+  color: #754b33;
+  background: #f3ece1;
 }
-
-.active__menu {
-  color: #c99b10 !important;
+.luca-header .nav__right {
+  display: flex;
+  align-items: center;
+  gap: 9px;
 }
-
-.cart__icon i,
-.user i,
-.mobile__menu i,
-.favorite__icon i {
-  font-size: 1.3rem;
-  color: #212245;
-  cursor: pointer;
+.luca-header .nav-action {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: none;
+  color: #493e34;
+  line-height: 1;
+  text-decoration: none;
 }
-
-.cart__icon {
+.luca-header .nav-action:hover {
+  background: #f7f2eb;
+  border-color: #ebe0d1;
+}
+.luca-header .nav-action i {
+  font-size: 22px;
+}
+.luca-header .cart__icon {
   position: relative;
 }
-
-.cart__badge {
+.luca-header .cart__badge {
   position: absolute;
-  top: 30px;
-  right: -10px;
-  background: #df2020;
-  color: #fff;
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-  font-size: 0.8rem;
-  font-weight: 500;
+  top: -1px;
+  right: -2px;
   display: flex;
   align-items: center;
   justify-content: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 3px;
+  border-radius: 99px;
+  color: #fff;
+  background: #754b33;
+  border: 2px solid #fff;
+  font-size: 10px;
+  font-weight: 700;
 }
-
-.mobile__menu {
-  font-weight: 600;
+.luca-header .mobile__menu {
   display: none;
 }
-
-.header__shrink {
-  position: sticky;
-  top: 0;
-  left: 0;
-  background: #fff;
-  z-index: 99999;
-  box-shadow: 5px 5px 15px -5px #fde4e4;
+.luca-header :is(a, button):focus-visible {
+  outline: 2px solid #a98145;
+  outline-offset: 3px;
 }
-
-@media only screen and (max-width: 992px) {
-  .logo img {
-    width: calc(100% - 84%);
-    margin-bottom: -57px;
+@media (max-width: 991px) {
+  .luca-header .nav__wrapper {
+    min-height: 76px;
+    gap: 10px;
   }
-  .logo h5 {
-    font-size: 0.8rem;
-    margin-top: -15px;
+  .luca-header .mobile__menu {
+    display: inline-flex;
   }
-
-  .navigation {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.425);
-    z-index: 99;
-    display: none;
-  }
-   /* side menu mobile verion*/
-  .menu {
+  .luca-header .navigation {
     position: absolute;
-    top: 0;
+    top: calc(100% + 8px);
+    left: 0;
     right: 0;
-    width: 250px;
-    height: 100%;
+    display: none;
+    padding: 10px;
+    border: 1px solid #e9dfd1;
+    border-radius: 16px;
     background: #fff;
+    box-shadow: 0 14px 35px #37221019;
+  }
+  .luca-header .navigation-open {
+    display: block;
+  }
+  .luca-header .menu {
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    z-index: 100;
-    line-height: 20px;
+    align-items: stretch;
+    gap: 4px;
   }
-
-  .menu a {
-    font-size: 0.9rem;
+  .luca-header .menu a {
+    padding: 14px 18px;
+    border-radius: 9px;
   }
-
-  .mobile__menu {
-    display: block;
+}
+@media (max-width: 575px) {
+  .luca-header .nav__wrapper {
+    min-height: 72px;
   }
-
-  .cart__icon i,
-  .user i,
-  .mobile__menu i,
-  .favorite__icon i {
-    font-size: 1rem;
+  .luca-brand {
+    gap: 7px;
   }
-
-  .show__menu {
-    display: block;
+  .luca-brand img {
+    width: 42px;
+    height: 42px;
+  }
+  .luca-brand > span {
+    font-size: 14px;
+  }
+  .luca-brand small {
+    font-size: 6px;
+    letter-spacing: 0.8px;
+    margin-top: 4px;
+  }
+  .luca-header .nav__right {
+    gap: 0;
+  }
+  .luca-header .nav-action {
+    width: 34px;
+    height: 38px;
+  }
+  .luca-header .nav-action i {
+    font-size: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .luca-header,
+  .luca-header .menu a {
+    transition: none;
   }
 }
 
-@media only screen and (max-width: 768px) {
-  .header {
-    width: 100%;
-    height: 80px;
-    line-height: 80px;
-  }
-
-  .logo img {
-    margin-top: -70px !important;
-  }
-  .logo h5 {
-    margin-top: -55px;
-  }
+.luca-header .user-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 22px;
 }
-
-.favorite__icon {
-  font-size: 1.5rem;
-  color: #212245;
-  cursor: pointer;
+.luca-header .user-icon:hover {
+  background: #f7f2eb;
+  color: #754b33;
 }
-.favorite__icon:hover a{
-color: red;
+@media (max-width: 575px) {
+  .luca-header .user-icon {
+    width: 34px;
+    height: 38px;
+    font-size: 20px;
+  }
 }

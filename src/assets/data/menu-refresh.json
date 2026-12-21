@@ -1,0 +1,282 @@
+{
+  "checkedAt": "2026-12-20",
+  "overrides": {
+    "11": {
+      "title": "Pain aux Raisins",
+      "price": 200,
+      "source": "https://hbconnect.marcadz.com/lapatisserielucascastello2"
+    },
+    "12": {
+      "title": "Torsade Mini",
+      "price": 100,
+      "source": "https://hbconnect.marcadz.com/lapatisserielucascastello2"
+    },
+    "22": {
+      "title": "New York Roll Pistache",
+      "price": 500,
+      "source": "https://hbconnect.marcadz.com/lapatisserielucascastello6"
+    },
+    "27": {
+      "title": "Gros Macaron Framboise",
+      "price": 600,
+      "category": "Macarons",
+      "source": "https://tablebeep.com/menu/la-patisserie-par-lucas-castello"
+    },
+    "28": {
+      "category": "Macarons",
+      "price": 600,
+      "estimate": {
+        "benchmark": "Gros Macaron Framboise",
+        "range": [600, 600],
+        "source": "https://tablebeep.com/menu/la-patisserie-par-lucas-castello",
+        "note": "Comparaison indicative entre produits similaires ; format et recette à confirmer."
+      }
+    },
+    "33": {
+      "title": "Entremet 3 Chocolats",
+      "price": 600,
+      "source": "https://tablebeep.com/menu/la-patisserie-par-lucas-castello"
+    },
+    "39": {
+      "price": 120,
+      "source": "https://tablebeep.com/menu/la-patisserie-par-lucas-castello"
+    },
+    "40": {
+      "title": "Pain au Chocolat Mini",
+      "price": 70,
+      "source": "https://hbconnect.marcadz.com/lapatisserielucascastello2"
+    },
+    "07": {
+      "title": "Tarte Citron Meringue",
+      "price": 550,
+      "source": "https://tablebeep.com/menu/la-patisserie-par-lucas-castello"
+    },
+    "09": {
+      "title": "Tarte Pistache Fleur d'Oranger",
+      "price": 700,
+      "source": "https://tablebeep.com/menu/la-patisserie-par-lucas-castello"
+    },
+    "02": {
+      "price": 600,
+      "estimate": {
+        "benchmark": "Mystère Praliné / Mystère Chocolat",
+        "range": [500, 650],
+        "source": "https://hbconnect.marcadz.com/lapatisserielucascastello3",
+        "note": "Comparaison indicative entre produits similaires ; format et recette à confirmer."
+      },
+      "desc": "Tarte mystère à la noisette. Format et composition à confirmer en boutique."
+    },
+    "03": {
+      "price": 650,
+      "estimate": {
+        "benchmark": "Tarte Mystere Chocolat",
+        "range": [650, 650],
+        "source": "https://tablebeep.com/menu/la-patisserie-par-lucas-castello",
+        "note": "Comparaison indicative entre produits similaires ; format et recette à confirmer."
+      },
+      "desc": "Tarte mystère au chocolat. Format et composition à confirmer en boutique."
+    },
+    "04": {
+      "price": 700,
+      "estimate": {
+        "benchmark": "Tartes pistache",
+        "range": [650, 700],
+        "source": "https://tablebeep.com/menu/la-patisserie-par-lucas-castello",
+        "note": "Comparaison indicative entre produits similaires ; format et recette à confirmer."
+      },
+      "desc": "Tarte mystère à la pistache. Format et composition à confirmer en boutique."
+    },
+    "08": {
+      "price": 550,
+      "estimate": {
+        "benchmark": "Tartes individuelles",
+        "range": [500, 650],
+        "source": "https://hbconnect.marcadz.com/lapatisserielucascastello3",
+        "note": "Comparaison indicative entre produits similaires ; format et recette à confirmer."
+      }
+    },
+    "13": {
+      "price": 200,
+      "estimate": {
+        "benchmark": "Pain Suisse / Pain aux Raisins",
+        "range": [200, 200],
+        "source": "https://hbconnect.marcadz.com/lapatisserielucascastello3",
+        "note": "Comparaison indicative entre produits similaires ; format et recette à confirmer."
+      }
+    },
+    "18": {
+      "price": 650,
+      "estimate": {
+        "benchmark": "Tartes pistache",
+        "range": [650, 700],
+        "source": "https://tablebeep.com/menu/la-patisserie-par-lucas-castello",
+        "note": "Comparaison indicative entre produits similaires ; format et recette à confirmer."
+      }
+    },
+    "19": {
+      "price": 600,
+      "estimate": {
+        "benchmark": "Tartes framboise",
+        "range": [500, 700],
+        "source": "https://hbconnect.marcadz.com/lapatisserielucascastello3",
+        "note": "Comparaison indicative entre produits similaires ; format et recette à confirmer."
+      }
+    },
+    "20": {
+      "price": 150,
+      "estimate": {
+        "benchmark": "Meringues aux fruits secs",
+        "range": [150, 150],
+        "source": "https://hbconnect.marcadz.com/lapatisserielucascastello3",
+        "note": "Comparaison indicative entre produits similaires ; format et recette à confirmer."
+      }
+    },
+    "23": {
+      "price": 600,
+      "estimate": {
+        "benchmark": "Tartes framboise",
+        "range": [500, 700],
+        "source": "https://hbconnect.marcadz.com/lapatisserielucascastello3",
+        "note": "Comparaison indicative entre produits similaires ; format et recette à confirmer."
+      }
+    },
+    "25": {
+      "price": 600,
+      "estimate": {
+        "benchmark": "Entremets au chocolat",
+        "range": [500, 600],
+        "source": "https://tablebeep.com/menu/la-patisserie-par-lucas-castello",
+        "note": "Comparaison indicative entre produits similaires ; format et recette à confirmer."
+      }
+    },
+    "26": {
+      "price": 600,
+      "estimate": {
+        "benchmark": "Entremets individuels",
+        "range": [500, 600],
+        "source": "https://tablebeep.com/menu/la-patisserie-par-lucas-castello",
+        "note": "Comparaison indicative entre produits similaires ; format et recette à confirmer."
+      }
+    },
+    "29": {
+      "price": 650,
+      "estimate": {
+        "benchmark": "Entremets et tartes pistache",
+        "range": [600, 700],
+        "source": "https://tablebeep.com/menu/la-patisserie-par-lucas-castello",
+        "note": "Comparaison indicative entre produits similaires ; format et recette à confirmer."
+      }
+    },
+    "30": {
+      "price": 650,
+      "estimate": {
+        "benchmark": "Entremets et tartes pistache",
+        "range": [600, 700],
+        "source": "https://tablebeep.com/menu/la-patisserie-par-lucas-castello",
+        "note": "Comparaison indicative entre produits similaires ; format et recette à confirmer."
+      }
+    },
+    "31": {
+      "price": 650,
+      "estimate": {
+        "benchmark": "Desserts individuels à la pistache",
+        "range": [600, 700],
+        "source": "https://tablebeep.com/menu/la-patisserie-par-lucas-castello",
+        "note": "Comparaison indicative entre produits similaires ; format et recette à confirmer."
+      }
+    },
+    "32": {
+      "price": 550,
+      "estimate": {
+        "benchmark": "Entremet Suprême Caramel",
+        "range": [550, 550],
+        "source": "https://tablebeep.com/menu/la-patisserie-par-lucas-castello",
+        "note": "Comparaison indicative entre produits similaires ; format et recette à confirmer."
+      }
+    },
+    "34": {
+      "price": 650,
+      "estimate": {
+        "benchmark": "Tarte aux Fraises / Fleur d’Orient",
+        "range": [600, 700],
+        "source": "https://hbconnect.marcadz.com/lapatisserielucascastello3",
+        "note": "Comparaison indicative entre produits similaires ; format et recette à confirmer."
+      }
+    }
+  },
+  "additions": [
+    {
+      "id": "41",
+      "title": "Entremet Trianon",
+      "price": 600,
+      "image01": "/images/menu/trianon.png",
+      "category": "Entremets",
+      "desc": "Biscuit amande, praliné et mousse chocolat.",
+      "source": "https://tablebeep.com/menu/la-patisserie-par-lucas-castello"
+    },
+    {
+      "id": "42",
+      "title": "Entremet Suprême Caramel",
+      "price": 550,
+      "image01": "/images/menu/supreme-caramel.png",
+      "category": "Entremets",
+      "desc": "Entremets au chocolat caramel et cœur caramel.",
+      "source": "https://tablebeep.com/menu/la-patisserie-par-lucas-castello"
+    },
+    {
+      "id": "43",
+      "title": "Entremet Dulcey Mangue Passion",
+      "price": 600,
+      "image01": "/images/menu/dulcey-mangue-passion.png",
+      "category": "Entremets",
+      "desc": "Dulcey, mangue, passion et vanille.",
+      "source": "https://tablebeep.com/menu/la-patisserie-par-lucas-castello"
+    },
+    {
+      "id": "44",
+      "title": "Entremet Opera",
+      "price": 500,
+      "image01": "/images/menu/opera.png",
+      "category": "Entremets",
+      "desc": "Biscuit amande, chocolat et café.",
+      "source": "https://tablebeep.com/menu/la-patisserie-par-lucas-castello"
+    },
+    {
+      "id": "45",
+      "title": "Entremet Magnum White",
+      "price": 600,
+      "image01": "/images/menu/magnum-white.png",
+      "category": "Entremets",
+      "desc": "Vanille, pistache et biscuit amande.",
+      "source": "https://tablebeep.com/menu/la-patisserie-par-lucas-castello"
+    },
+    {
+      "id": "46",
+      "title": "Flan Vanille de Madagascar",
+      "price": 350,
+      "image01": "/images/menu/flan-vanille.png",
+      "category": "Crèmes pâtissières",
+      "desc": "Une part de flan à la vanille.",
+      "source": "https://tablebeep.com/menu/la-patisserie-par-lucas-castello"
+    },
+    {
+      "id": "47",
+      "title": "Tarte Pistache Chocolat au Lait",
+      "price": 650,
+      "image01": "/images/menu/pistache-chocolat-lait.png",
+      "category": "Tarte",
+      "desc": "Tarte à la pistache et au chocolat au lait.",
+      "source": "https://tablebeep.com/menu/la-patisserie-par-lucas-castello"
+    },
+    {
+      "id": "48",
+      "title": "Tarte Mystere Chocolat",
+      "price": 650,
+      "image01": "/images/menu/mystere-chocolat.png",
+      "category": "Tarte",
+      "desc": "Tarte chocolat et praliné amande noisette.",
+      "source": "https://tablebeep.com/menu/la-patisserie-par-lucas-castello"
+    }
+  ],
+  "estimatedAt": "2026-12-21"
+}

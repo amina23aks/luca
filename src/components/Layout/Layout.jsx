@@ -15,9 +15,9 @@ const Layout = () => {
 
       {showCart && <Carts />}
 
-      <div>
+      <main id="main-content" tabIndex={-1}>
         <Routes />
-      </div>
+      </main>
       <Footer />
     </div>
   );

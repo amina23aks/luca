@@ -1,0 +1,232 @@
+.auth-page {
+  background: #faf7f2;
+  padding: 44px 24px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.auth-shell {
+  max-width: 440px;
+  position: relative;
+  z-index: 1;
+  margin: auto;
+  border: 1px solid #e7ddd1;
+  border-radius: 24px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 24px 80px #57321e0c;
+}
+.auth-panel {
+  padding: 30px;
+}
+.auth-tabs {
+  display: flex;
+  gap: 24px;
+  border-bottom: 1px solid #e7ddd1;
+  margin-bottom: 24px;
+}
+.auth-tabs a {
+  padding: 0 0 12px;
+}
+.auth-tabs [aria-current="page"] {
+  border-bottom: 2px solid #754b33;
+  font-weight: bold;
+}
+.auth-panel h1 {
+  font-size: 1.55rem;
+  line-height: 1.4;
+}
+.auth-panel form {
+  margin-top: 18px;
+}
+.auth-panel fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.auth-panel label {
+  display: block;
+  margin: 14px 0 6px;
+  font-weight: 600;
+  color: #483c32;
+}
+.auth-panel input {
+  display: block;
+  width: 100%;
+  border: 1px solid #cbbfb1;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-top: 7px;
+  background: #fff;
+  color: #332c28;
+}
+.password-field {
+  position: relative;
+}
+.password-field input {
+  padding-right: 76px;
+}
+.password-field button {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  font-size: 0.8rem;
+  color: #754b33;
+}
+.auth-panel .luca-button {
+  width: 100%;
+  margin-top: 20px;
+}
+.auth-notice {
+  background: #faf4e8;
+  border: 1px solid #e6d6bb;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: #5a432f;
+}
+.form-error {
+  color: #9c2929;
+  margin-top: 16px;
+}
+.auth-small {
+  font-size: 0.9rem;
+  margin-top: 22px;
+}
+.auth-small a {
+  color: #754b33;
+  text-decoration: underline;
+}
+.auth-panel fieldset:disabled {
+  opacity: 0.65;
+}
+.auth-panel small {
+  color: #62564b;
+}
+.auth-panel fieldset:disabled input {
+  background: #f6f3ee;
+}
+.auth-panel fieldset:disabled button {
+  cursor: not-allowed;
+}
+@media (max-width: 700px) {
+  .auth-panel {
+    padding: 28px;
+  }
+  .auth-page {
+    padding: 28px 14px;
+  }
+}
+
+/* Scoped account styling; does not restyle the original pages. */
+.auth-page .luca-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 12px 20px;
+  border: 1px solid #744830;
+  border-radius: 5px;
+  background: #744830;
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+  line-height: 1.5;
+}
+.auth-page .luca-button.secondary {
+  background: transparent;
+  color: #744830;
+}
+.auth-page .product-eyebrow {
+  font-size: 0.8rem;
+  color: #744830;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.auth-page :focus-visible {
+  outline: 2px solid #744830;
+  outline-offset: 3px;
+}
+
+.auth-pastry-decor {
+  mix-blend-mode: multiply;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.auth-floating-pastry {
+  position: absolute;
+  width: clamp(145px, 14vw, 185px);
+  height: 185px;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 16px #623b2517);
+  animation: pastry-float 8s ease-in-out infinite;
+}
+.pastry-one {
+  top: 7%;
+  left: calc(50% - 475px);
+  transform: rotate(-12deg);
+}
+.pastry-two {
+  top: 9%;
+  right: calc(50% - 480px);
+  width: clamp(165px, 17vw, 220px);
+  transform: rotate(10deg);
+  animation-delay: -2s;
+}
+.pastry-three {
+  bottom: 8%;
+  left: calc(50% - 450px);
+  width: clamp(135px, 13vw, 170px);
+  transform: rotate(8deg);
+  animation-delay: -4s;
+}
+.pastry-four {
+  bottom: 7%;
+  right: calc(50% - 460px);
+  transform: rotate(-9deg);
+  animation-delay: -6s;
+}
+.auth-decor-ring {
+  position: absolute;
+  border: 1px solid #d7c2a24d;
+  border-radius: 50%;
+  width: 300px;
+  height: 300px;
+}
+.ring-one {
+  left: -100px;
+  bottom: -80px;
+}
+.ring-two {
+  right: -150px;
+  top: -100px;
+  width: 400px;
+  height: 400px;
+}
+@keyframes pastry-float {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: -7deg;
+  }
+  50% {
+    translate: 0 -18px;
+    rotate: 3deg;
+  }
+}
+@media (max-width: 1000px) {
+  .auth-floating-pastry {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-floating-pastry {
+    animation: none;
+  }
+}

@@ -1,189 +1,188 @@
-import React, { useState, useEffect } from "react";
-import products from "../assets/data/products.json";
-
-import { useParams } from "react-router-dom";
-
+import React, { useEffect, useState } from "react";
+import { Link, useParams } from "react-router-dom";
 import { Container, Row, Col } from "reactstrap";
-
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  findProduct,
+  variantsFor,
+  relatedFor,
+  formatPrice,
+  priceLabel,
+} from "../lib/catalog";
+import { useCatalog } from "../lib/useCatalog";
 import { cartActions } from "../store/shopping-cart/cartSlice";
-import { favoritesActions } from "../store/favoritesSlice"; // Import favorites actions
-
-import "../styles/product-details.css";
+import { favoritesActions } from "../store/favoritesSlice";
 import ProductCard from "../components/UI/product-card/ProductCard";
+import Comments from "../components/UI/Comments";
+import "../styles/product-details.css";
 
-const FoodDetails = () => {
-  const [tab, setTab] = useState("desc");
-  const [enteredName, setEnteredName] = useState("");
-  const [enteredEmail, setEnteredEmail] = useState("");
-  const [reviewMsg, setReviewMsg] = useState("");
-
+export default function FoodDetails() {
+  useCatalog();
   const { id } = useParams();
+  const product = findProduct(id);
   const dispatch = useDispatch();
-
-  const product = products.find((product) => product.id === id);
-  const [previewImg, setPreviewImg] = useState(product.image01);
-  const { title, price, category, desc, image01 } = product;
-
-  const relatedProduct = products.filter((item) => category === item.category);
-
-  const addToCart = () => {
-    dispatch(
-      cartActions.addItem({
-        id,
-        title,
-        price,
-        image01,
-      })
-    );
-  };
-
-  const toggleFavorite = () => {
-    dispatch(
-      favoritesActions.addFavorite({
-        id,
-        title,
-        price,
-        image01,
-      })
-    );
-  };
-
-  const submitHandler = (e) => {
-    e.preventDefault();
-    console.log(enteredName, enteredEmail, reviewMsg);
-  };
-
-  useEffect(() => {
-    setPreviewImg(product.image01);
-  }, [product]);
-
+  const favorite = useSelector((s) =>
+    s.favorites.items.some((p) => p.id === product?.id),
+  );
+  const [tab, setTab] = useState("desc");
+  const [notice, setNotice] = useState("");
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [product]);
-
-  return (
-    
+    setNotice("");
+    setTab("desc");
+  }, [id]);
+  if (!product)
+    return (
       <section>
         <Container>
-          <Row>
-            <Col lg="2" md="2">
-              <div className="product__images">
-                <div
-                  className="img__item mb-3"
-                  onClick={() => setPreviewImg(product.image01)}
-                >
-                  <img src={product.image01} alt="" className="w-50" />
-                </div>
-                <div
-                  className="img__item mb-3"
-                  onClick={() => setPreviewImg(product.image02)}
-                >
-                  <img src={product.image02} alt="" className="w-50" />
-                </div>
-                <div
-                  className="img__item"
-                  onClick={() => setPreviewImg(product.image03)}
-                >
-                  <img src={product.image03} alt="" className="w-50" />
-                </div>
-              </div>
-            </Col>
-
-            <Col lg="4" md="4">
-              <div className="product__main-img">
-                <img src={previewImg} alt="" className="w-100" />
-              </div>
-            </Col>
-
-            <Col lg="6" md="6">
-              <div className="single__product-content">
-                <h2 className="product__title mb-3">{title}</h2>
-                <p className="product__price">
-                  Price: <span>{price}DA</span>
-                </p>
-                <p className="category mb-5">
-                  Category: <span>{category}</span>
-                </p>
-                <div className="d-flex align-items-center gap-3">
-                  <button className="favorite-btnD" onClick={toggleFavorite}>
-                    <i className="ri-heart-add-line"></i> Add to Favorites
-                  </button>
-                  <button className="addTOCart__btnD" onClick={addToCart}>
-                    <i className="ri-shopping-cart-line"></i> Add to Cart
-                  </button>
-                </div>
-              </div>
-            </Col>
-
-            <Col lg="12">
-              <div className="tabs d-flex align-items-center gap-5 py-3">
-                <h6
-                  className={`${tab === "desc" ? "tab__active" : ""}`}
-                  onClick={() => setTab("desc")}
-                >
-                  Description
-                </h6>
-                <h6
-                  className={`${tab === "rev" ? "tab__active" : ""}`}
-                  onClick={() => setTab("rev")}
-                >
-                  Review
-                </h6>
-              </div>
-
-              {tab === "desc" ? (
-                <div className="tab__content">
-                  <p>{desc}</p>
-                </div>
-              ) : (
-                <div className="tab__form mb-3">
-                  <form className="form" onSubmit={submitHandler}>
-                    <div className="form__group">
-                      <input
-                        type="text"
-                        placeholder="Enter your name"
-                        onChange={(e) => setEnteredName(e.target.value)}
-                        required
-                      />
-                    </div>
-                    <div className="form__group">
-                      <input
-                        type="email"
-                        placeholder="Enter your email"
-                        onChange={(e) => setEnteredEmail(e.target.value)}
-                        required
-                      />
-                    </div>
-                    <div className="form__group">
-                      <textarea
-                        rows={5}
-                        placeholder="Write your review"
-                        onChange={(e) => setReviewMsg(e.target.value)}
-                        required
-                      />
-                    </div>
-                    <button type="submit" className="submit">
-                      Submit
-                    </button>
-                  </form>
-                </div>
-              )}
-            </Col>
-
-            <Col lg="12" className="mb-5 mt-4">
-              <h2 className="related__Product-title">You might also like</h2>
-            </Col>
-            {relatedProduct.map((item) => (
-              <Col lg="3" md="4" sm="6" xs="6" className="mb-4" key={item.id}>
-                <ProductCard item={item} />
-              </Col>
-            ))}
-          </Row>
+          <h1>Product not found</h1>
+          <Link to="/Menu">Back to Menu</Link>
         </Container>
       </section>
-  
+    );
+  const variants = variantsFor(product);
+  return (
+    <section className="product-details-page">
+      <Container>
+        <Row>
+          <Col lg="6" md="6">
+            <div className="product__main-img">
+              <img
+                src={product.image01}
+                alt={product.title}
+                className="w-100"
+              />
+            </div>
+          </Col>
+          <Col lg="6" md="6">
+            <div className="single__product-content">
+              <Link
+                className="product-category-link"
+                to={`/Menu?category=${encodeURIComponent(product.category)}`}
+              >
+                {product.category}
+              </Link>
+              <h1 className="product__title mb-3">{product.title}</h1>
+              <p className="product__price">
+                Price: <span>{formatPrice(product.price)}</span>
+              </p>
+              <p className="product-price-status">{priceLabel(product)}</p>
+              {product.estimate && (
+                <p className="product-price-context">
+                  Estimation pour cette démonstration, comparée à des produits
+                  similaires. Le tarif réel reste à confirmer en boutique.
+                </p>
+              )}
+              {product.category === "Gros-modèles" &&
+                product.priceStatus !== "published" && (
+                  <p className="product-price-context">
+                    Prix de démonstration conservé. Le prix réel dépend du
+                    format et du nombre de parts ; devis boutique nécessaire.
+                  </p>
+                )}
+              <p className="product-family-label">{product.familyLabel}</p>
+              {variants.length > 1 && (
+                <fieldset className="product-flavors">
+                  <legend>Choose from this collection</legend>
+                  <div className="product-flavor-options">
+                    {variants.map((p) => (
+                      <Link
+                        to={`/foods/${p.id}`}
+                        key={p.id}
+                        className="product-flavor"
+                        aria-label={`${p.title}, ${formatPrice(p.price)}`}
+                        aria-current={p.id === product.id ? "page" : undefined}
+                      >
+                        <img src={p.image01} alt="" />
+                        <span>{p.title}</span>
+                      </Link>
+                    ))}
+                  </div>
+                </fieldset>
+              )}
+              <div className="d-flex align-items-center gap-3 product-action-buttons">
+                <button
+                  className="favorite-btnD"
+                  aria-pressed={favorite}
+                  onClick={() =>
+                    dispatch(favoritesActions.toggleFavorite(product))
+                  }
+                >
+                  <i
+                    className={favorite ? "ri-heart-fill" : "ri-heart-add-line"}
+                    aria-hidden="true"
+                  />{" "}
+                  {favorite ? "Remove from Favorites" : "Add to Favorites"}
+                </button>
+                <button
+                  className="addTOCart__btnD"
+                  onClick={() => {
+                    dispatch(cartActions.addItem(product));
+                    setNotice(`${product.title} added to cart.`);
+                  }}
+                >
+                  <i className="ri-shopping-cart-line" aria-hidden="true" /> Add
+                  to Cart
+                </button>
+              </div>
+              <p role="status" className="product-action-notice">
+                {notice}
+              </p>
+            </div>
+          </Col>
+          <Col lg="12">
+            <div
+              className="tabs d-flex align-items-center gap-5 py-3"
+              role="tablist"
+              aria-label="Product information"
+            >
+              <button
+                className={`product-tab ${tab === "desc" ? "tab__active" : ""}`}
+                role="tab"
+                id="description-tab"
+                aria-selected={tab === "desc"}
+                aria-controls="product-info-panel"
+                onClick={() => setTab("desc")}
+              >
+                Description
+              </button>
+              <button
+                className={`product-tab ${tab === "comments" ? "tab__active" : ""}`}
+                role="tab"
+                id="comments-tab"
+                aria-selected={tab === "comments"}
+                aria-controls="product-info-panel"
+                onClick={() => setTab("comments")}
+              >
+                Comments
+              </button>
+            </div>
+            <div
+              id="product-info-panel"
+              role="tabpanel"
+              aria-labelledby={
+                tab === "desc" ? "description-tab" : "comments-tab"
+              }
+            >
+              {tab === "desc" ? (
+                <div className="tab__content">
+                  <p>{product.desc}</p>
+                </div>
+              ) : (
+                <Comments key={product.id} productId={product.id} />
+              )}
+            </div>
+          </Col>
+          <Col lg="12" className="mb-5 mt-4">
+            <h2 className="related__Product-title">You might also like</h2>
+          </Col>
+          {relatedFor(product).map((item) => (
+            <Col lg="3" md="4" sm="6" xs="6" className="mb-4" key={item.id}>
+              <ProductCard item={item} />
+            </Col>
+          ))}
+        </Row>
+      </Container>
+    </section>
   );
-};
-
-export default FoodDetails;
+}

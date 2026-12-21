@@ -1,55 +1,94 @@
-import React from "react";
-import Slider from "react-slick";
-
-import ava01 from "../../../assets/images/ava-1.jpg";
-import ava02 from "../../../assets/images/ava-2.jpg";
-import ava03 from "../../../assets/images/ava-3.jpg";
-
+import React, { useEffect, useState } from "react";
+import reviews from "../../../assets/data/public-reviews.json";
 import "../../../styles/slider.css";
-
-const TestimonialSlider = () => {
-  const settings = {
-    dots: true,
-    autoplay: true,
-    infinite: true,
-    speed: 1000,
-    autoplaySpeed: 3000,
-    swipeToSlide: true,
-    slidesToShow: 1,
-    slidesToScroll: 1,
-  };
+export default function TestimonialSlider() {
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  useEffect(() => {
+    const preference = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    if (!preference) return;
+    const update = () => setReducedMotion(preference.matches);
+    update();
+    preference.addEventListener?.("change", update);
+    return () => preference.removeEventListener?.("change", update);
+  }, []);
+  useEffect(() => {
+    if (paused || hovered || focused || reducedMotion) return;
+    const timer = window.setInterval(
+      () => setIndex((value) => (value + 1) % reviews.length),
+      5500,
+    );
+    return () => window.clearInterval(timer);
+  }, [paused, hovered, focused, reducedMotion]);
+  const review = reviews[index];
   return (
-    <Slider {...settings}>
-            <div>
-        <p className="review__text">
-          "Les pâtisseries de Luca Castello sont une véritable découverte. Chaque création est un délice qui fond en bouche. Les saveurs sont raffinées, et chaque bouchée est un pur bonheur!"
-        </p>
-        <div className="slider__content d-flex align-items-center gap-3">
-          <img src={ava01} alt="avatar" className="rounded" />
-          <h6>Jhon Doe</h6>
+    <div className="public-reviews" aria-label="Extraits d’avis publics">
+      {!reducedMotion && (
+        <div className="review-playback-controls">
+          <button
+            type="button"
+            aria-pressed={paused}
+            aria-label={
+              paused
+                ? "Reprendre le défilement des avis"
+                : "Mettre en pause le défilement des avis"
+            }
+            onClick={() => setPaused((value) => !value)}
+          >
+            <i
+              className={paused ? "ri-play-mini-line" : "ri-pause-mini-line"}
+              aria-hidden="true"
+            />
+            {paused ? "Reprendre" : "Pause"}
+          </button>
+        </div>
+      )}
+      <div
+        className="public-review-display"
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        onFocusCapture={() => setFocused(true)}
+        onBlurCapture={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget))
+            setFocused(false);
+        }}
+      >
+        <div aria-live={paused || reducedMotion ? "polite" : "off"}>
+          <figure className="public-review" key={review.id}>
+            <span className="public-review-mark" aria-hidden="true">
+              “
+            </span>
+            <blockquote className="review__text">{review.quote}</blockquote>
+            <figcaption>
+              <strong>{review.author}</strong>
+              <span>{review.branch}</span>
+              {review.date && (
+                <time dateTime={review.date}>{review.dateLabel}</time>
+              )}
+              <a href={review.url} target="_blank" rel="noopener noreferrer">
+                Lire l’avis complet ↗
+              </a>
+              <small>{review.sourceLabel} · Extrait</small>
+            </figcaption>
+          </figure>
+        </div>
+        <div className="public-review-dots" aria-label="Choisir un avis">
+          {reviews.map((item, position) => (
+            <button
+              key={item.id}
+              type="button"
+              aria-label={`Afficher l’avis ${position + 1}`}
+              aria-pressed={index === position}
+              onClick={() => setIndex(position)}
+            >
+              <span aria-hidden="true" />
+            </button>
+          ))}
         </div>
       </div>
-      <div>
-        <p className="review__text">
-          "Un service impeccable et des pâtisseries exquises. Que ce soit pour un événement spécial ou un simple plaisir, Luca Castello ne déçoit jamais. Une expérience culinaire hors du commun!"
-        </p>
-        <div className="slider__content d-flex align-items-center gap-3">
-          <img src={ava02} alt="avatar" className="rounded" />
-          <h6>Mitchell Marsh</h6>
-        </div>
-      </div>
-      <div>
-        <p className="review__text">
-          "Des Tartes aux Entremets, chaque produit est un chef-d'œuvre. Je n'ai jamais goûté de pâtisseries aussi fines et savoureuses. Un véritable régal pour les papilles!"
-        </p>
-        <div className="slider__content d-flex align-items-center gap-3">
-          <img src={ava03} alt="avatar" className="rounded" />
-          <h6>Steven Crock</h6>
-        </div>
-      </div>
-
-    </Slider>
+    </div>
   );
-};
-
-export default TestimonialSlider;
+}

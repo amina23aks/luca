@@ -1,23 +1,36 @@
 import React, { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 
 import { Container, Row, Col } from "reactstrap";
 
-import products from "../assets/data/products.json";
+import { categories } from "../lib/catalog";
+import { useCatalog } from "../lib/useCatalog";
 import ProductCard from "../components/UI/product-card/ProductCard";
-import ReactPaginate from "react-paginate";
-
-import foodCategoryImg01 from "../assets/images/cake.png";
-import foodCategoryImg02 from "../assets/images/Tarte.png";
-import foodCategoryImg03 from "../assets/images/Viennoiserie.png";
-import foodCategoryImg04 from "../assets/images/Entremets.png";
-
+import ReactPaginateModule from "react-paginate";
 
 import "../styles/all-foods.css";
 import "../styles/pagination.css";
 
+// Support the package's CommonJS default export in development and Vite builds.
+const ReactPaginate = ReactPaginateModule.default ?? ReactPaginateModule;
+
 const AllFoods = () => {
+  const products = useCatalog();
+  const collectionEntries = [
+    ...new Map(
+      products
+        .filter((product) => product.family !== product.id)
+        .map((product) => [product.family, product.familyLabel]),
+    ),
+  ];
   const [searchTerm, setSearchTerm] = useState("");
-  const [category, setCategory] = useState("ALL");
+  const [params, setParams] = useSearchParams();
+  const category = (params.get("category") || "ALL").toUpperCase();
+  const collection = params.get("collection") || "";
+  const setCategory = (value) => {
+    setPageNumber(0);
+    setParams(value === "ALL" ? {} : { category: value });
+  };
   const [pageNumber, setPageNumber] = useState(0);
 
   // Filter products by search term and category
@@ -27,7 +40,11 @@ const AllFoods = () => {
     const matchesSearch = searchTerm
       ? item.title.toLowerCase().includes(searchTerm.toLowerCase())
       : true;
-    return matchesCategory && matchesSearch;
+    return (
+      matchesCategory &&
+      matchesSearch &&
+      (!collection || item.family === collection)
+    );
   });
 
   // Pagination logic
@@ -35,7 +52,7 @@ const AllFoods = () => {
   const visitedPage = pageNumber * productPerPage;
   const displayPage = filteredProducts.slice(
     visitedPage,
-    visitedPage + productPerPage
+    visitedPage + productPerPage,
   );
 
   const pageCount = Math.ceil(filteredProducts.length / productPerPage);
@@ -55,7 +72,11 @@ const AllFoods = () => {
                 type="text"
                 placeholder="Je cherche...."
                 value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
+                aria-label="Search menu"
+                onChange={(e) => {
+                  setSearchTerm(e.target.value);
+                  setPageNumber(0);
+                }}
               />
               <span>
                 <i className="ri-search-line"></i>
@@ -65,70 +86,86 @@ const AllFoods = () => {
 
           {/* Category Filter Buttons */}
           <Col lg="12" className="mb-5">
-            <div className="food__category d-flex align-items-center justify-content-center gap-4">
-              <button
-                className={`all__btn ${
-                  category === "ALL" ? "foodBtnActive" : ""
-                }`}
-                onClick={() => setCategory("ALL")}
-              >
-                All
-              </button>
-              <button
-                className={`d-flex align-items-center gap-2 ${
-                  category === "GROS-MODÈLES" ? "foodBtnActive" : ""
-                }`}
-                onClick={() => setCategory("GROS-MODÈLES")}
-              >
-                <img src={foodCategoryImg01} alt="" />
-                Gros-modèles
-              </button>
-              <button
-                className={`d-flex align-items-center gap-2 ${
-                  category === "TARTE" ? "foodBtnActive" : ""
-                }`}
-                onClick={() => setCategory("TARTE")}
-              >
-                <img src={foodCategoryImg02} alt="" />
-                Tarte
-              </button>
-              <button
-                className={`d-flex align-items-center gap-2 ${
-                  category === "VIENNOISERIE" ? "foodBtnActive" : ""
-                }`}
-                onClick={() => setCategory("VIENNOISERIE")}
-              >
-                <img src={foodCategoryImg03} alt="" />
-                Viennoiserie
-              </button>
-              <button
-                  className={`d-flex align-items-center gap-2 ${
-                    category === "ENTREMETS" ? "foodBtnActive" : ""
-                  } `}
-                  onClick={() => setCategory("ENTREMETS")}
+            <div className="food__category d-flex align-items-center justify-content-center gap-2">
+              {["All", ...categories].map((name) => (
+                <button
+                  key={name}
+                  aria-pressed={category === name.toUpperCase()}
+                  className={
+                    category === name.toUpperCase() ? "foodBtnActive" : ""
+                  }
+                  onClick={() =>
+                    setCategory(name === "All" ? "ALL" : name.toUpperCase())
+                  }
                 >
-                  <img src={foodCategoryImg04} alt="" />
-                  Entremets
+                  {name}
                 </button>
+              ))}
             </div>
           </Col>
 
+          <Col lg="12">
+            <p className="menu-price-note">
+              Published prices are indicative. Estimated, prototype and local
+              demo prices are labelled separately. Confirm actual prices and
+              availability with the boutique.
+            </p>
+            {category !== "ALL" && (
+              <div className="menu-collections">
+                <button
+                  aria-pressed={!collection}
+                  onClick={() => {
+                    setPageNumber(0);
+                    setParams({ category });
+                  }}
+                >
+                  All varieties
+                </button>
+                {collectionEntries
+                  .filter(([key]) =>
+                    products.some(
+                      (p) =>
+                        p.family === key &&
+                        p.category.toUpperCase() === category,
+                    ),
+                  )
+                  .map(([key, label]) => (
+                    <button
+                      key={key}
+                      aria-pressed={collection === key}
+                      onClick={() => {
+                        setPageNumber(0);
+                        setParams({ category, collection: key });
+                      }}
+                    >
+                      {label}
+                    </button>
+                  ))}
+              </div>
+            )}
+          </Col>
           {/* Display Products */}
           {displayPage.map((item) => (
             <Col lg="3" md="4" sm="6" xs="6" key={item.id} className="mb-4">
+              <p className="menu-product-family">{item.familyLabel}</p>
               <ProductCard item={item} />
             </Col>
           ))}
 
           {/* Pagination */}
           <div>
-            <ReactPaginate
-              pageCount={pageCount}
-              onPageChange={changePage}
-              previousLabel={"Prev"}
-              nextLabel={"Next"}
-              containerClassName="paginationBttns"
-            />
+            {pageCount > 0 ? (
+              <ReactPaginate
+                forcePage={pageNumber}
+                pageCount={pageCount}
+                onPageChange={changePage}
+                previousLabel={"Prev"}
+                nextLabel={"Next"}
+                containerClassName="paginationBttns"
+              />
+            ) : (
+              <p>No products match your search.</p>
+            )}
           </div>
         </Row>
       </Container>

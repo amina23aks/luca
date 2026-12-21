@@ -1,0 +1,340 @@
+/* Only the requested product/account/cart fixes. Original site CSS stays intact. */
+.header .nav-icon-button,
+.header .user-icon {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+.header .nav-icon-button:hover,
+.header .user-icon:hover {
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+.header .user-menu {
+  line-height: normal;
+}
+.header .user-icon {
+  font-size: 1.5rem;
+  min-width: 32px;
+  min-height: 40px;
+}
+.header .dropdown-content {
+  z-index: 100;
+  min-width: 190px;
+}
+.header .dropdown-items a {
+  display: block;
+  padding: 10px 12px;
+  font-size: 0.9rem;
+  color: #744830;
+}
+.header .dropdown-items a:hover {
+  background: #eee6dc;
+}
+.header .dropdown-items p {
+  padding: 10px 12px;
+  margin: 0;
+}
+.header .user-info {
+  max-width: 190px;
+}
+.product-details-page .product__main-img img {
+  height: 480px;
+  object-fit: contain;
+}
+.product-details-page .single__product-content {
+  padding-top: 20px;
+}
+.product-category-link {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: #744830;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.product-flavors {
+  border: 0;
+  padding: 0;
+  margin: 24px 0;
+}
+.product-flavors legend {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.product-flavor-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.product-flavor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 90px;
+  padding: 6px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  text-align: center;
+  font-size: 0.7rem;
+  line-height: 1.4;
+}
+.product-flavor img {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  margin-bottom: 5px;
+}
+.product-flavor[aria-current="page"] {
+  border-color: #744830;
+  background: #fdf8ef;
+}
+.product-action-buttons {
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+.product-action-notice {
+  min-height: 24px;
+  margin: 12px 0;
+  color: #4f6a3f;
+  font-size: 0.85rem;
+}
+.product-tab {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.product-tab.tab__active {
+  color: #744830;
+}
+.product-tab:hover {
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+.product-comments {
+  padding: 24px 0;
+}
+.product-comments form {
+  max-width: 650px;
+}
+.product-comments label,
+.product-comments textarea {
+  display: block;
+  width: 100%;
+}
+.product-comments textarea {
+  margin: 8px 0;
+  padding: 12px;
+  border: 1px solid #c1b080;
+  border-radius: 5px;
+}
+.product-comments small {
+  display: block;
+  margin: 8px 0;
+  color: #666;
+}
+.product-comments .comment {
+  padding: 16px 0;
+  border-bottom: 1px solid #eee;
+}
+.product-comments .comment p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.product-comments time {
+  font-size: 0.8rem;
+  color: #777;
+  margin-left: 16px;
+}
+.product-comments .form-error {
+  color: #a22;
+}
+.product-comments button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.prototype-status {
+  font-size: 0.85rem;
+  color: #6c5b4e;
+}
+.cart-dialog {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  width: min(400px, 100%);
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  border: 0;
+  padding: 0;
+  background: white;
+  overflow: hidden;
+}
+.cart-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.639);
+}
+.cart-dialog .cart {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.cart-dialog .cart__close {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cart-dialog .cart__close h2 {
+  font-size: 1.1rem;
+  margin: 0;
+}
+.cart-dialog .cart__close button {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font-size: 1.4rem;
+}
+.cart-dialog .cart__item-list {
+  flex: 1;
+  overflow: auto;
+  height: calc(100dvh - 140px);
+}
+.cart-dialog .cart__bottom a {
+  background: white;
+  color: #212245;
+  padding: 6px 14px;
+  border-radius: 5px;
+  font-weight: 600;
+}
+.cart-dialog .cart__bottom {
+  height: 80px;
+}
+.cart-dialog .increase__decrease-btn button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  min-width: 32px;
+  padding: 0;
+  font: inherit;
+}
+.cart-dialog .delete__btn {
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+.cart-dialog .cart__bottom h6 {
+  margin: 0;
+}
+@media (max-width: 768px) {
+  .product-details-page .single__product-content {
+    padding-left: 0;
+  }
+  .product-details-page .product__main-img img {
+    height: 330px;
+  }
+  .product-action-buttons {
+    gap: 10px !important;
+  }
+  .product-flavor {
+    width: 80px;
+  }
+  .product-flavor img {
+    width: 58px;
+    height: 58px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .spin,
+  [data-aos] {
+    animation: none !important;
+    transition: none !important;
+  }
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+.product__img > a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* Clip off-screen animation transforms without creating a scroll container. */
+main#main-content {
+  overflow-x: clip;
+}
+/* Catalogue additions keep the original page colours and product cards. */
+.food__category {
+  flex-wrap: wrap;
+  height: auto !important;
+  padding: 16px !important;
+  row-gap: 8px !important;
+}
+.food__category button {
+  white-space: normal;
+}
+.product-price-status {
+  display: block;
+  font-size: 10px;
+  color: #907b60;
+  line-height: 1.5;
+  margin: 8px 0;
+}
+.menu-product-family {
+  font-size: 10px;
+  color: #9a8265;
+  letter-spacing: 0.4px;
+  margin: 0 0 8px;
+}
+.product-family-label {
+  font-size: 12px;
+  color: #8c7255;
+}
+.menu-price-note {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #8a7a67;
+  margin: -12px 0 22px;
+}
+.menu-collections {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 25px;
+}
+.menu-collections button {
+  font-size: 11px;
+  border: 1px solid #e9dfd0;
+  border-radius: 30px;
+  padding: 8px 14px;
+  color: #82664a;
+  background: #fff;
+}
+.menu-collections button[aria-pressed="true"] {
+  background: #f4ecde;
+  border-color: #b39872;
+}
+.product-flavor img {
+  object-fit: contain;
+}
+.product-flavor-options {
+  gap: 8px;
+}
+.product-flavor {
+  max-width: 112px;
+}

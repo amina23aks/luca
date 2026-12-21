@@ -1,28 +1,35 @@
-// src/store/favoritesSlice.js
 import { createSlice } from "@reduxjs/toolkit";
-
-const initialFavoritesState = {
-  items: [], // Array to store favorite products
-};
-
-const favoritesSlice = createSlice({
+import { findProduct } from "../lib/catalog";
+import { readStorage } from "../lib/storage";
+const saved = readStorage("favoriteIds", []);
+const items = Array.isArray(saved)
+  ? [...new Set(saved)].map(findProduct).filter(Boolean)
+  : [];
+const slice = createSlice({
   name: "favorites",
-  initialState: initialFavoritesState,
+  initialState: { items },
   reducers: {
-    addFavorite(state, action) {
-      const existingIndex = state.items.findIndex(
-        (item) => item.id === action.payload.id
-      );
-      if (existingIndex === -1) {
-        state.items.push(action.payload); // Add product if not already in favorites
-      }
+    refreshCatalog(state) {
+      state.items = state.items
+        .map((item) => findProduct(item.id))
+        .filter(Boolean);
     },
-    removeFavorite(state, action) {
-      state.items = state.items.filter((item) => item.id !== action.payload.id);
+    addFavorite(state, { payload }) {
+      const p = findProduct(payload?.id);
+      if (p && !state.items.some((i) => i.id === p.id)) state.items.push(p);
+    },
+    removeFavorite(state, { payload }) {
+      state.items = state.items.filter((i) => i.id !== payload.id);
+    },
+    toggleFavorite(state, { payload }) {
+      const p = findProduct(payload?.id);
+      if (!p) return;
+      const exists = state.items.some((i) => i.id === p.id);
+      state.items = exists
+        ? state.items.filter((i) => i.id !== p.id)
+        : [...state.items, p];
     },
   },
 });
-
-export const favoritesActions = favoritesSlice.actions;
-
-export default favoritesSlice.reducer;
+export const favoritesActions = slice.actions;
+export default slice.reducer;

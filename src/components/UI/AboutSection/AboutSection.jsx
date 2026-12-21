@@ -1,11 +1,10 @@
-import React from "react"; 
-import { GrSecure } from "react-icons/gr";
-import { IoFastFood } from "react-icons/io5";
-import { GiFoodTruck } from "react-icons/gi";
+import React from "react";
+import { GiCupcake } from "react-icons/gi";
+import { FiShoppingBag, FiSunrise } from "react-icons/fi";
 import BannerImg from "../../../assets/images/cake-brown.png"; // Update with the correct image path
 import BgImg from "../../../assets/images/coffee-texture.jpg";
 import { Link } from "react-router-dom";
-import "../../../styles/about.css"
+import "../../../styles/about.css";
 
 const bgImage = {
   backgroundImage: `url(${BgImg})`,
@@ -33,40 +32,69 @@ const AboutSection = ({ isHomePage }) => {
             </div>
             {/* Text content section */}
             <div className="flex flex-col justify-center gap-6 sm:pt-0">
-              <h1 data-aos="fade-up" className="text-3xl sm:text-4xl font-bold font-cursive">
+              <h1
+                data-aos="fade-up"
+                className="text-3xl sm:text-4xl font-bold font-cursive"
+              >
                 Bienvenue chez Luca Castello
               </h1>
-              <p data-aos="fade-up" className="text-sm text-gray-500 tracking-wide leading-5">
-                Découvrez l'art de la pâtisserie française à travers nos créations raffinées. Chaque gâteau, tarte, entremet et viennoiserie est conçu avec passion pour offrir une expérience culinaire inoubliable.
+              <p
+                data-aos="fade-up"
+                className="text-sm text-gray-500 tracking-wide leading-5"
+              >
+                Découvrez l'art de la pâtisserie française à travers nos
+                créations raffinées. Chaque gâteau, tarte, entremet et
+                viennoiserie est conçu avec passion pour offrir une expérience
+                culinaire inoubliable.
               </p>
               <div className="grid grid-cols-2 gap-6">
                 <div className="space-y-5">
                   <div data-aos="fade-up" className="flex items-center gap-3">
-                    <GrSecure className="text-2xl h-12 w-12 shadow-sm p-3 rounded-full bg-red-100" />
+                    <span className="about-benefit-icon">
+                      <GiCupcake aria-hidden="true" />
+                    </span>
                     <span>Pâtisseries Premium</span>
                   </div>
-                  <div data-aos="fade-up" data-aos-delay="300" className="flex items-center gap-3">
-                    <IoFastFood className="text-2xl h-12 w-12 shadow-sm p-3 rounded-full bg-orange-100" />
+                  <div
+                    data-aos="fade-up"
+                    data-aos-delay="300"
+                    className="flex items-center gap-3"
+                  >
+                    <span className="about-benefit-icon">
+                      <FiShoppingBag aria-hidden="true" />
+                    </span>
                     <span>Pâtisseries à emporter</span>
                   </div>
-                  <div data-aos="fade-up" data-aos-delay="500" className="flex items-center gap-3">
-                    <GiFoodTruck className="text-4xl h-12 w-12 shadow-sm p-3 rounded-full bg-yellow-100" />
+                  <div
+                    data-aos="fade-up"
+                    data-aos-delay="500"
+                    className="flex items-center gap-3"
+                  >
+                    <span className="about-benefit-icon">
+                      <FiSunrise aria-hidden="true" />
+                    </span>
                     <span>Créations Fraîches</span>
                   </div>
                 </div>
-                <div data-aos="slide-left" className="border-l-4 border-primary/50 pl-6 space-y-2">
+                <div
+                  data-aos="slide-left"
+                  className="border-l-4 border-primary/50 pl-6 space-y-2"
+                >
                   <h1 className="text-2xl font-semibold font-cursive">
                     Passion Gourmande
                   </h1>
                   <p className="text-sm text-gray-500">
-                    Tout comme l’art de créer une pâtisserie parfaite, chaque création chez Luca Castello est réalisée avec soin, précision et une passion sans égale pour l’excellence culinaire.
+                    Tout comme l’art de créer une pâtisserie parfaite, chaque
+                    création chez Luca Castello est réalisée avec soin,
+                    précision et une passion sans égale pour l’excellence
+                    culinaire.
                   </p>
                   {/* Button at the bottom-right of the paragraph */}
                   {isHomePage && (
                     <div className="flex justify-center mt-4">
-                        <button className="plus">
-                        <Link to="/about">  En savoir plus</Link>
-                        </button>
+                      <button className="plus">
+                        <Link to="/about"> En savoir plus</Link>
+                      </button>
                     </div>
                   )}
                 </div>
