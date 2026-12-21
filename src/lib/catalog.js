@@ -13,8 +13,7 @@ export const collectionLabels = {
   "tartes-classiques": "Tartes classiques",
   "tartes-pistache": "Tartes à la pistache",
   "tartes-framboise": "Tartes à la framboise",
-  "tartes-mystere-partage": "Tartes mystère à partager",
-  "tartes-mystere": "Tartes mystère individuelles",
+  "tartes-mystere": "Tartes mystère",
   macarons: "Gros macarons",
   cheesecakes: "Cheesecakes",
   "entremets-chocolat": "Entremets au chocolat",
@@ -23,8 +22,7 @@ function family(p) {
   if (["07", "08"].includes(p.id)) return "tartes-classiques";
   if (["09", "18", "47"].includes(p.id)) return "tartes-pistache";
   if (["19", "23"].includes(p.id)) return "tartes-framboise";
-  if (["02", "03", "04"].includes(p.id)) return "tartes-mystere-partage";
-  if (p.id === "48") return "tartes-mystere";
+  if (["02", "03", "04", "48"].includes(p.id)) return "tartes-mystere";
   if (["27", "28"].includes(p.id)) return "macarons";
   if (["31", "32"].includes(p.id)) return "cheesecakes";
   if (["33", "41", "44"].includes(p.id)) return "entremets-chocolat";
@@ -37,13 +35,17 @@ export const products = [
   .map((p) => {
     const update = refresh.overrides[p.id] || {};
     const item = { ...p, ...update };
-    if (["02", "03", "04"].includes(p.id)) item.category = "Gros-modèles";
     item.family = family(item);
     return {
       ...item,
       images: [item.image01],
       familyLabel: collectionLabels[item.family] || item.category,
-      priceStatus: item.source ? "published" : "prototype",
+      priceStatus: item.source
+        ? "published"
+        : item.estimate
+          ? "estimated"
+          : "prototype",
+      originalPrototypePrice: !item.source && item.estimate ? p.price : null,
       priceSource: item.source || null,
       priceCheckedAt: item.source ? refresh.checkedAt : null,
     };
@@ -76,5 +78,7 @@ export const formatPrice = (value) =>
 export const priceLabel = (p) =>
   p.priceStatus === "published"
     ? "Prix publié · à confirmer en boutique"
-    : "Tarif prototype · non confirmé";
+    : p.priceStatus === "estimated"
+      ? "Estimation · non confirmée"
+      : "Tarif prototype · non confirmé";
 export default products;

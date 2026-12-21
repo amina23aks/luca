@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { Container } from "reactstrap";
 import Helmet from "../components/Helmet/Helmet";
 import { cartActions } from "../store/shopping-cart/cartSlice";
-import { formatPrice, findProduct } from "../lib/catalog";
+import { formatPrice, findProduct, priceLabel } from "../lib/catalog";
 import { wilayas, deliveryQuote, orderTotals } from "../lib/delivery";
 import "../styles/checkout.css";
 export default function Checkout() {
@@ -240,7 +240,7 @@ export default function Checkout() {
                       <small>{formatPrice(p.price)} / item</small>
                       {findProduct(p.id)?.priceStatus !== "published" && (
                         <small className="prototype-price-label">
-                          Tarif prototype · non confirmé
+                          {priceLabel(findProduct(p.id))}
                         </small>
                       )}
                       <div className="checkout-quantity">
@@ -301,8 +301,8 @@ export default function Checkout() {
               )}
               {prototype && (
                 <p className="checkout-total-note">
-                  Your selection includes unconfirmed prototype prices. The
-                  final amount needs confirmation.
+                  Your selection includes estimated or unconfirmed prototype
+                  prices. The final amount needs confirmation.
                 </p>
               )}
               <Link className="checkout-edit" to="/Menu">

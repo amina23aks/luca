@@ -49,17 +49,10 @@ export default function AuthForm({ mode = "login" }) {
   return (
     <section className="auth-page">
       <div className="auth-shell">
-        <aside className="auth-story">
-          <span className="product-eyebrow">Your account</span>
-          <h1>
-            A little sweetness.
-            <br />A moment for you.
-          </h1>
-          <p>Save your favorite pastries and explore the menu.</p>
-          <img src="/images/product_2.6.jpg" alt="Pistachio tart" />
-          <Link to="/Menu">← Back to Menu</Link>
-        </aside>
         <div className="auth-panel">
+          <Link className="auth-back" to="/Menu">
+            ← Back to Menu
+          </Link>
           <nav className="auth-tabs" aria-label="Account">
             <Link to="/login" aria-current={!signup ? "page" : undefined}>
               Login
@@ -68,7 +61,7 @@ export default function AuthForm({ mode = "login" }) {
               Register
             </Link>
           </nav>
-          <h2>{signup ? "Create your account" : "Welcome back"}</h2>
+          <h1>{signup ? "Create your account" : "Welcome back"}</h1>
           <p>
             {signup
               ? "Sign up to create your account."

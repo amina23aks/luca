@@ -43,3 +43,28 @@ it("preserves the original homepage and English navigation, removes only the Car
   expect(container.querySelector('img[src*="chocolate-creation"]')).toBeNull();
   expect(screen.queryByText("Une pause chocolatée")).not.toBeInTheDocument();
 });
+
+it("offers a small varied menu instead of the tarts-only section", () => {
+  render(
+    <MemoryRouter>
+      <Provider store={store}>
+        <Home />
+      </Provider>
+    </MemoryRouter>,
+  );
+  const menu = screen.getByRole("region", { name: "Un aperçu du menu" });
+  expect(
+    within(menu).getByText("Tarte Pistache Chocolat au Lait"),
+  ).toBeInTheDocument();
+  expect(within(menu).getByText("Entremet Trianon")).toBeInTheDocument();
+  expect(
+    within(menu).getByText("Flan Vanille de Madagascar"),
+  ).toBeInTheDocument();
+  expect(within(menu).getByText("Croissant")).toBeInTheDocument();
+  expect(
+    screen.queryByRole("heading", { name: "Tartes", exact: true }),
+  ).not.toBeInTheDocument();
+  expect(
+    within(menu).getByRole("link", { name: /Voir tout le menu/ }),
+  ).toHaveAttribute("href", "/Menu");
+});

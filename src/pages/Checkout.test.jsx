@@ -49,11 +49,9 @@ it("shows selected product identity and updates the subtotal without inventing s
   expect(within(summary).queryByText("À confirmer")).not.toBeInTheDocument();
   expect(within(summary).getByText("0 DA")).toBeInTheDocument();
 });
-it("keeps prototype prices explicit and handles removing the final item", () => {
+it("keeps estimated prices explicit and handles removing the final item", () => {
   mount(["19"]);
-  expect(
-    screen.getByText("Tarif prototype · non confirmé"),
-  ).toBeInTheDocument();
+  expect(screen.getByText("Estimation · non confirmée")).toBeInTheDocument();
   fireEvent.click(
     screen.getByRole("button", { name: "Decrease Tarte framboise passion" }),
   );

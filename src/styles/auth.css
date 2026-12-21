@@ -3,40 +3,13 @@
   padding: 64px 24px;
 }
 .auth-shell {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  max-width: 1040px;
+  max-width: 520px;
   margin: auto;
   border: 1px solid #e7ddd1;
   border-radius: 24px;
   overflow: hidden;
   background: white;
   box-shadow: 0 24px 80px #57321e0c;
-}
-.auth-story {
-  padding: 48px;
-  background: #efe5d6;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-.auth-story h1 {
-  font-size: clamp(1.8rem, 3vw, 2.6rem);
-  line-height: 1.3;
-  margin: 18px 0;
-}
-.auth-story img {
-  width: 220px;
-  max-width: 100%;
-  height: 220px;
-  object-fit: contain;
-  mix-blend-mode: multiply;
-  align-self: center;
-  margin: 12px;
-}
-.auth-story > a {
-  margin-top: auto;
-  font-weight: 600;
 }
 .auth-panel {
   padding: 44px;
@@ -54,7 +27,7 @@
   border-bottom: 2px solid #754b33;
   font-weight: bold;
 }
-.auth-panel h2 {
+.auth-panel h1 {
   font-size: 1.55rem;
   line-height: 1.4;
 }
@@ -135,18 +108,6 @@
   cursor: not-allowed;
 }
 @media (max-width: 700px) {
-  .auth-shell {
-    grid-template-columns: 1fr;
-  }
-  .auth-story {
-    padding: 28px;
-  }
-  .auth-story img {
-    display: none;
-  }
-  .auth-story > a {
-    margin-top: 12px;
-  }
   .auth-panel {
     padding: 28px;
   }
@@ -183,4 +144,11 @@
 .auth-page :focus-visible {
   outline: 2px solid #744830;
   outline-offset: 3px;
+}
+
+.auth-back {
+  display: inline-block;
+  margin-bottom: 28px;
+  color: #754b33;
+  font-size: 0.9rem;
 }

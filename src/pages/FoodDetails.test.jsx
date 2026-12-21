@@ -27,7 +27,7 @@ describe("product variant journey", () => {
   it("changes the complete identity and adds the selected flavour to the basket", () => {
     const store = mount("/foods/19");
     fireEvent.click(
-      screen.getByRole("link", { name: "Tarte framboise chocolat, 150 DA" }),
+      screen.getByRole("link", { name: "Tarte framboise chocolat, 600 DA" }),
     );
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
       "Tarte framboise chocolat",
@@ -41,7 +41,7 @@ describe("product variant journey", () => {
     expect(store.getState().cart.cartItems[0]).toMatchObject({
       id: "23",
       title: "Tarte framboise chocolat",
-      price: 150,
+      price: 600,
       image01: "/images/product_2.8.jpg",
     });
   });

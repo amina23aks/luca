@@ -23,7 +23,14 @@
       "source": "https://tablebeep.com/menu/la-patisserie-par-lucas-castello"
     },
     "28": {
-      "category": "Macarons"
+      "category": "Macarons",
+      "price": 600,
+      "estimate": {
+        "benchmark": "Gros Macaron Framboise",
+        "range": [600, 600],
+        "source": "https://tablebeep.com/menu/la-patisserie-par-lucas-castello",
+        "note": "Comparaison indicative entre produits similaires ; format et recette à confirmer."
+      }
     },
     "33": {
       "title": "Entremet 3 Chocolats",
@@ -48,6 +55,153 @@
       "title": "Tarte Pistache Fleur d'Oranger",
       "price": 700,
       "source": "https://tablebeep.com/menu/la-patisserie-par-lucas-castello"
+    },
+    "02": {
+      "price": 600,
+      "estimate": {
+        "benchmark": "Mystère Praliné / Mystère Chocolat",
+        "range": [500, 650],
+        "source": "https://hbconnect.marcadz.com/lapatisserielucascastello3",
+        "note": "Comparaison indicative entre produits similaires ; format et recette à confirmer."
+      },
+      "desc": "Tarte mystère à la noisette. Format et composition à confirmer en boutique."
+    },
+    "03": {
+      "price": 650,
+      "estimate": {
+        "benchmark": "Tarte Mystere Chocolat",
+        "range": [650, 650],
+        "source": "https://tablebeep.com/menu/la-patisserie-par-lucas-castello",
+        "note": "Comparaison indicative entre produits similaires ; format et recette à confirmer."
+      },
+      "desc": "Tarte mystère au chocolat. Format et composition à confirmer en boutique."
+    },
+    "04": {
+      "price": 700,
+      "estimate": {
+        "benchmark": "Tartes pistache",
+        "range": [650, 700],
+        "source": "https://tablebeep.com/menu/la-patisserie-par-lucas-castello",
+        "note": "Comparaison indicative entre produits similaires ; format et recette à confirmer."
+      },
+      "desc": "Tarte mystère à la pistache. Format et composition à confirmer en boutique."
+    },
+    "08": {
+      "price": 550,
+      "estimate": {
+        "benchmark": "Tartes individuelles",
+        "range": [500, 650],
+        "source": "https://hbconnect.marcadz.com/lapatisserielucascastello3",
+        "note": "Comparaison indicative entre produits similaires ; format et recette à confirmer."
+      }
+    },
+    "13": {
+      "price": 200,
+      "estimate": {
+        "benchmark": "Pain Suisse / Pain aux Raisins",
+        "range": [200, 200],
+        "source": "https://hbconnect.marcadz.com/lapatisserielucascastello3",
+        "note": "Comparaison indicative entre produits similaires ; format et recette à confirmer."
+      }
+    },
+    "18": {
+      "price": 650,
+      "estimate": {
+        "benchmark": "Tartes pistache",
+        "range": [650, 700],
+        "source": "https://tablebeep.com/menu/la-patisserie-par-lucas-castello",
+        "note": "Comparaison indicative entre produits similaires ; format et recette à confirmer."
+      }
+    },
+    "19": {
+      "price": 600,
+      "estimate": {
+        "benchmark": "Tartes framboise",
+        "range": [500, 700],
+        "source": "https://hbconnect.marcadz.com/lapatisserielucascastello3",
+        "note": "Comparaison indicative entre produits similaires ; format et recette à confirmer."
+      }
+    },
+    "20": {
+      "price": 150,
+      "estimate": {
+        "benchmark": "Meringues aux fruits secs",
+        "range": [150, 150],
+        "source": "https://hbconnect.marcadz.com/lapatisserielucascastello3",
+        "note": "Comparaison indicative entre produits similaires ; format et recette à confirmer."
+      }
+    },
+    "23": {
+      "price": 600,
+      "estimate": {
+        "benchmark": "Tartes framboise",
+        "range": [500, 700],
+        "source": "https://hbconnect.marcadz.com/lapatisserielucascastello3",
+        "note": "Comparaison indicative entre produits similaires ; format et recette à confirmer."
+      }
+    },
+    "25": {
+      "price": 600,
+      "estimate": {
+        "benchmark": "Entremets au chocolat",
+        "range": [500, 600],
+        "source": "https://tablebeep.com/menu/la-patisserie-par-lucas-castello",
+        "note": "Comparaison indicative entre produits similaires ; format et recette à confirmer."
+      }
+    },
+    "26": {
+      "price": 600,
+      "estimate": {
+        "benchmark": "Entremets individuels",
+        "range": [500, 600],
+        "source": "https://tablebeep.com/menu/la-patisserie-par-lucas-castello",
+        "note": "Comparaison indicative entre produits similaires ; format et recette à confirmer."
+      }
+    },
+    "29": {
+      "price": 650,
+      "estimate": {
+        "benchmark": "Entremets et tartes pistache",
+        "range": [600, 700],
+        "source": "https://tablebeep.com/menu/la-patisserie-par-lucas-castello",
+        "note": "Comparaison indicative entre produits similaires ; format et recette à confirmer."
+      }
+    },
+    "30": {
+      "price": 650,
+      "estimate": {
+        "benchmark": "Entremets et tartes pistache",
+        "range": [600, 700],
+        "source": "https://tablebeep.com/menu/la-patisserie-par-lucas-castello",
+        "note": "Comparaison indicative entre produits similaires ; format et recette à confirmer."
+      }
+    },
+    "31": {
+      "price": 650,
+      "estimate": {
+        "benchmark": "Desserts individuels à la pistache",
+        "range": [600, 700],
+        "source": "https://tablebeep.com/menu/la-patisserie-par-lucas-castello",
+        "note": "Comparaison indicative entre produits similaires ; format et recette à confirmer."
+      }
+    },
+    "32": {
+      "price": 550,
+      "estimate": {
+        "benchmark": "Entremet Suprême Caramel",
+        "range": [550, 550],
+        "source": "https://tablebeep.com/menu/la-patisserie-par-lucas-castello",
+        "note": "Comparaison indicative entre produits similaires ; format et recette à confirmer."
+      }
+    },
+    "34": {
+      "price": 650,
+      "estimate": {
+        "benchmark": "Tarte aux Fraises / Fleur d’Orient",
+        "range": [600, 700],
+        "source": "https://hbconnect.marcadz.com/lapatisserielucascastello3",
+        "note": "Comparaison indicative entre produits similaires ; format et recette à confirmer."
+      }
     }
   },
   "additions": [
@@ -123,5 +277,6 @@
       "desc": "Tarte chocolat et praliné amande noisette.",
       "source": "https://tablebeep.com/menu/la-patisserie-par-lucas-castello"
     }
-  ]
+  ],
+  "estimatedAt": "2026-12-21"
 }

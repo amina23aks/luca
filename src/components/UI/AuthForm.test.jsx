@@ -13,6 +13,10 @@ it("never simulates successful authentication or sends a password when unconfigu
       </AuthProvider>
     </MemoryRouter>,
   );
+  expect(screen.queryByText("A little sweetness.")).not.toBeInTheDocument();
+  expect(
+    screen.getByRole("heading", { level: 1, name: "Welcome back" }),
+  ).toBeInTheDocument();
   expect(screen.getByText(/Accounts are not enabled/)).toBeInTheDocument();
   expect(screen.getByLabelText("Email")).toBeDisabled();
   expect(screen.getByRole("button", { name: "Login" })).toBeDisabled();

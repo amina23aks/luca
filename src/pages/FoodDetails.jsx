@@ -65,6 +65,19 @@ export default function FoodDetails() {
                 Price: <span>{formatPrice(product.price)}</span>
               </p>
               <p className="product-price-status">{priceLabel(product)}</p>
+              {product.estimate && (
+                <p className="product-price-context">
+                  Estimation pour cette démonstration, comparée à des produits
+                  similaires. Le tarif réel reste à confirmer en boutique.
+                </p>
+              )}
+              {product.category === "Gros-modèles" &&
+                product.priceStatus !== "published" && (
+                  <p className="product-price-context">
+                    Prix de démonstration conservé. Le prix réel dépend du
+                    format et du nombre de parts ; devis boutique nécessaire.
+                  </p>
+                )}
               <p className="product-family-label">{product.familyLabel}</p>
               {variants.length > 1 && (
                 <fieldset className="product-flavors">
