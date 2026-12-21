@@ -137,7 +137,7 @@ const Home = () => {
           </div>
           <Row className="g-4">
             {homeMenu.map((item) => (
-              <Col lg="3" md="6" sm="6" xs="12" key={item.id}>
+              <Col lg="3" md="6" sm="6" xs="6" key={item.id}>
                 <ProductCard item={item} />
               </Col>
             ))}
