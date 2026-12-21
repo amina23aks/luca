@@ -89,7 +89,7 @@ const Home = () => {
             <Col lg="6" md="6">
               <figure className="hero__img home-hero-visual">
                 <SourcePhoto
-                  src="https://res.cloudinary.com/dxiwd3umo/image/upload/t_Restos-dz%2Cf_auto%2Cq_auto%2Cw_800%2Ch_600%2Cc_limit/v1728781012/3_g7rlez.jpg"
+                  src="https://res.cloudinary.com/dxiwd3umo/image/upload/t_Restos-dz%2Cf_auto%2Cq_auto%2Cw_800%2Ch_600%2Cc_fill/v1728781012/3_g7rlez.jpg"
                   fallback="/images/product_2.5.jpg"
                   alt="Pâtisseries Lucas Castello, photo de présentation dans le magasin"
                   width="800"
@@ -262,7 +262,7 @@ const Home = () => {
             <Col lg="6" md="6">
               <figure className="home-testimonial-visual">
                 <SourcePhoto
-                  src="https://res.cloudinary.com/dxiwd3umo/image/upload/t_Restos-dz%2Cf_auto%2Cq_auto%2Cw_800%2Ch_600%2Cc_limit/v1728781011/2_zlfz0w.jpg"
+                  src="https://res.cloudinary.com/dxiwd3umo/image/upload/t_Restos-dz%2Cf_auto%2Cq_auto%2Cw_800%2Ch_600%2Cc_fill/v1728781011/2_zlfz0w.jpg"
                   fallback="/images/product_2.8.jpg"
                   alt="Tarte à la framboise Lucas Castello"
                   width="800"

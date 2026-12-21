@@ -8,11 +8,11 @@ The testimonials are a curated selection of brief public excerpts, not reviews c
 
 No review text was invented or rewritten as a quotation. Only short excerpts are reproduced. Dates missing from exact source data are omitted. The slider rotates every 5.5 seconds. It pauses on hover/focus, has an explicit pause/resume button, and disables automatic rotation for reduced-motion preferences.
 
-The hero and testimonial images display original photos of Lucas Castello published on its Restos.dz listing, rather than AI ambiance compositions. The hero shows a selection of tarts in the shop; the testimonial image shows raspberry tarts. Photos now use Cloudinary c_limit rather than c_fill, preserving the full source image. CSS uses contain with natural proportions and a 510px height limit, modest rounded corners and a padded frame, positioned slightly lower in each section.
+The hero and testimonial images display original photos of Lucas Castello published on its Restos.dz listing, rather than AI ambiance compositions. The hero shows a selection of tarts in the shop; the testimonial image shows raspberry tarts. The same previously selected published photo URLs are retained. An alternate non-cropped delivery variant failed to load, so it was reverted. CSS uses contain with natural proportions and a 510px height limit, modest rounded corners and a padded frame positioned slightly lower in each section. This prevents additional website cropping; edges already absent from the published photograph cannot be recovered by CSS.
 
 - Listing and attribution: https://www.restosdz.com/restaurant/lucas-castello_2
-- Hero: https://res.cloudinary.com/dxiwd3umo/image/upload/t_Restos-dz%2Cf_auto%2Cq_auto%2Cw_800%2Ch_600%2Cc_limit/v1728781012/3_g7rlez.jpg
-- Reviews photo: https://res.cloudinary.com/dxiwd3umo/image/upload/t_Restos-dz%2Cf_auto%2Cq_auto%2Cw_800%2Ch_600%2Cc_limit/v1728781011/2_zlfz0w.jpg
+- Hero: https://res.cloudinary.com/dxiwd3umo/image/upload/t_Restos-dz%2Cf_auto%2Cq_auto%2Cw_800%2Ch_600%2Cc_fill/v1728781012/3_g7rlez.jpg
+- Reviews photo: https://res.cloudinary.com/dxiwd3umo/image/upload/t_Restos-dz%2Cf_auto%2Cq_auto%2Cw_800%2Ch_600%2Cc_fill/v1728781011/2_zlfz0w.jpg
 
 Photos load from the published host with no-referrer. Both Vercel and Docker image policies allow the specific Cloudinary tenant upload path; script, connection and frame policies are unchanged. Availability depends on that host. A source-load failure falls back to an existing original tart image in the repository. Before a commercial handover, the shop should provide approved originals for self-hosting. Previously generated ambiance files are no longer used on Home.
 
