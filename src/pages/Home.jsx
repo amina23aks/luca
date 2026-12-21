@@ -126,6 +126,30 @@ const Home = () => {
         {/* Pass the prop to render the button */}
       </section>
 
+      <section className="home-menu" aria-labelledby="home-menu-title">
+        <Container>
+          <div className="home-menu-heading">
+            <div>
+              <p className="home-menu-eyebrow">À découvrir</p>
+              <h2 id="home-menu-title">Un aperçu du menu</h2>
+              <p>Une petite sélection, du croissant au dessert.</p>
+            </div>
+          </div>
+          <Row className="g-4">
+            {homeMenu.map((item) => (
+              <Col lg="3" md="6" sm="6" xs="12" key={item.id}>
+                <ProductCard item={item} />
+              </Col>
+            ))}
+          </Row>
+          <div className="home-menu-footer">
+            <Link className="home-primary-button" to="/Menu">
+              Voir tout le menu <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
+        </Container>
+      </section>
+
       <section>
         <Container>
           <Row>
@@ -218,30 +242,6 @@ const Home = () => {
               </div>
             </Col>
           </Row>
-        </Container>
-      </section>
-
-      <section className="home-menu" aria-labelledby="home-menu-title">
-        <Container>
-          <div className="home-menu-heading">
-            <div>
-              <p className="home-menu-eyebrow">À découvrir</p>
-              <h2 id="home-menu-title">Un aperçu du menu</h2>
-              <p>Une petite sélection, du croissant au dessert.</p>
-            </div>
-          </div>
-          <Row className="g-4">
-            {homeMenu.map((item) => (
-              <Col lg="3" md="6" sm="6" xs="12" key={item.id}>
-                <ProductCard item={item} />
-              </Col>
-            ))}
-          </Row>
-          <div className="home-menu-footer">
-            <Link className="home-primary-button" to="/Menu">
-              Voir tout le menu <span aria-hidden="true">↗</span>
-            </Link>
-          </div>
         </Container>
       </section>
 
