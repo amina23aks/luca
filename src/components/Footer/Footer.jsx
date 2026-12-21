@@ -1,128 +1,87 @@
 import React from "react";
-import { Container, Row, Col, ListGroup, ListGroupItem } from "reactstrap";
-import logo from "../../assets/images/res-logo.png";
-
-import "../../styles/footer.css";
-
 import { Link } from "react-router-dom";
-const FooterLinks = [
-  {
-    title: "home",
-    link: "/",
-  },
-  {
-    title: "Menu",
-    link: "/Menu",
-  },
-  {
-    title: "About",
-    link: "/About",
-  },
-  {
-    title: "cart",
-    link: "/cart",
-  },
-  {   
-    title: "contact",
-    link: "/contact",
-   
-  },
-];
-const Footer = () => {
+import logo from "../../assets/images/res-logo.png";
+import "../../styles/footer.css";
+export default function Footer() {
   return (
-    <footer className="footer">
-      <Container>
-        <Row>
-          <Col lg="3" md="4" sm="6">
-            <div className=" footer__logo text-start">
-              <img src={logo} alt="logo" />
-              <h5>Lucas castello</h5>
-              <p>
-              Pâtisserie artisanale alliant tradition et innovation pour des douceurs uniques
-               et raffinées.
-              </p>
-            </div>
-          </Col>
-
-          <Col lg="3" md="4" sm="6">
-            <h5 className="footer__title">Delivery Time</h5>
-            <ListGroup className="deliver__time-list">
-              <ListGroupItem className=" delivery__time-item border-0 ps-0">
-                <span>Sunday - Thursday</span>
-                <p>10:00am - 11:00pm</p>
-              </ListGroupItem>
-
-              <ListGroupItem className=" delivery__time-item border-0 ps-0">
-                <span>Friday - Saturday</span>
-                <p>Off day</p>
-              </ListGroupItem>
-            </ListGroup>
-          </Col>
-
-          <Col lg="3" md="4" sm="6">
-            <h5 className="footer__title">Contact</h5>
-            <ListGroup className="deliver__time-list">
-              <ListGroupItem className=" delivery__time-item border-0 ps-0">
-                <p>Chemin Ahmed Ouaked Dely Ibrahim, Algeria</p>
-              </ListGroupItem>
-              <ListGroupItem className=" delivery__time-item border-0 ps-0">
-                <span>Phone: 0549 65 11 72</span>
-              </ListGroupItem>
-
-              <ListGroupItem className=" delivery__time-item border-0 ps-0">
-              <span>
-                  Email: <a href="mailto:lucascastello69500@gmail.com">lucascastello69500@gmail.com</a>
-                </span>
-              </ListGroupItem>
-            </ListGroup>
-          </Col>
-
-          <Col lg="3" md="4" sm="6">
-            <h5 className="footer_pages">Pages</h5>
-            <ul className="pages">
-                {FooterLinks.map((data, index) => (
-                  <p key={index}>
-                    <a
-                      href={data.link}
-                      className="inline-block hover:scale-105 duration-200"
-                    >
-                      {data.title}
-                    </a>
-                  </p>
-                 
-                ))}
-           </ul>
-           </Col>
-        </Row>
-
-        <Row className="mt-5">
-          <Col lg="6" md="6">
-            <p className="copyright__text">
-              Copyright - 2024, website made by Amina and abdelhak. All Rights
-              Reserved.
+    <footer className="footer luca-footer">
+      <div className="container">
+        <div className="luca-footer-grid">
+          <div className="luca-footer-brand">
+            <img src={logo} alt="" width="48" height="48" />
+            <h2>Lucas Castello</h2>
+            <p>
+              Un univers de pâtisseries, de textures et de moments gourmands.
             </p>
-          </Col>
-          <Col lg="6" md="6">
-            <div className="social__links d-flex align-items-center gap-4 justify-content-right">
-              <span>
-                {" "}
-                <Link to="//www.facebook.com/lartisanpatissier.lucascastello">
-                  <i className="ri-facebook-line"></i>
-                </Link>{" "}
-              </span>
-
-              <span>
-              {" "}
-                <Link to="//www.instagram.com/lapatisserieparlucascastello/?hl=fr">
-                <i className="ri-instagram-line"></i>
-                </Link>{" "}
-              </span>
+            <span className="footer-demo-tag">
+              Prototype Front-end indépendant
+            </span>
+          </div>
+          <div>
+            <h2>Boutique & livraison</h2>
+            <p>Dely Ibrahim · Alger</p>
+            <p>
+              Horaires, disponibilité, zones et frais de livraison à confirmer
+              directement avec la boutique.
+            </p>
+            <a className="footer-contact-link" href="tel:+213549651172">
+              05 49 65 11 72
+            </a>
+          </div>
+          <nav aria-label="Footer pages">
+            <h2>Pages</h2>
+            <ul>
+              <li>
+                <Link to="/home">Home</Link>
+              </li>
+              <li>
+                <Link to="/About">About</Link>
+              </li>
+              <li>
+                <Link to="/Menu">Menu</Link>
+              </li>
+              <li>
+                <Link to="/contact">Contact</Link>
+              </li>
+              <li>
+                <Link to="/admin-demo">Administration démo ↗</Link>
+              </li>
+            </ul>
+          </nav>
+          <div>
+            <h2>Suivre la maison</h2>
+            <p>
+              Retrouvez les actualités et les créations sur les pages de la
+              marque.
+            </p>
+            <div className="footer-social-links">
+              <a
+                href="https://www.instagram.com/lapatisserieparlucascastello/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram Lucas Castello"
+              >
+                <i className="ri-instagram-line" aria-hidden="true" />
+              </a>
+              <a
+                href="https://www.facebook.com/lartisanpatissier.lucascastello/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook Lucas Castello"
+              >
+                <i className="ri-facebook-line" aria-hidden="true" />
+              </a>
             </div>
-          </Col>
-        </Row>
-      </Container>
+          </div>
+        </div>
+        <div className="luca-footer-bottom">
+          <p>
+            Projet de démonstration sans affiliation officielle. Aucun achat,
+            paiement ou message n’est transmis par les formulaires.
+          </p>
+          <p>© {new Date().getFullYear()} · Réalisé par Amina et Abdelhak.</p>
+        </div>
+      </div>
     </footer>
   );
-};
-
-export default Footer;
+}

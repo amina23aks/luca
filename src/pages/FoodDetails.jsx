@@ -9,6 +9,7 @@ import {
   formatPrice,
   priceLabel,
 } from "../lib/catalog";
+import { useCatalog } from "../lib/useCatalog";
 import { cartActions } from "../store/shopping-cart/cartSlice";
 import { favoritesActions } from "../store/favoritesSlice";
 import ProductCard from "../components/UI/product-card/ProductCard";
@@ -16,6 +17,7 @@ import Comments from "../components/UI/Comments";
 import "../styles/product-details.css";
 
 export default function FoodDetails() {
+  useCatalog();
   const { id } = useParams();
   const product = findProduct(id);
   const dispatch = useDispatch();

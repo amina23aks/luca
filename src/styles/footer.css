@@ -1,113 +1,125 @@
-.footer {
-  padding-top: 50px;
-  padding-bottom: 30px;
-  background:  #f0ddbe;
+.luca-footer {
+  padding: 52px 0 24px;
+  background: #f0ddbe;
+  color: #6c4d32;
 }
-
-.footer__logo img {
-  width: calc(100% - 80%);
-  margin-bottom: 5px;
+.luca-footer-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 0.7fr 1fr;
+  gap: 36px;
 }
-
-.footer__logo h5 {
-  font-weight: 600;
+.luca-footer h2 {
   font-size: 1rem;
-  margin-bottom: 15px;
-}
-
-.footer__logo p {
-  font-size: 0.9rem;
-  color: #333;
-  line-height: 28px;
-}
-
-.delivery__time-item {
-  background: transparent !important;
-  transition: 0.3s;
-}
-
-.delivery__time-item span {
   font-weight: 600;
-  font-size: 1rem;
-  color: #212245;
+  margin: 0 0 16px;
+  color: #5b3c27;
 }
-
-.delivery__time-item p {
-  color: #212245;
-}
-
-.delivery__time-item a:hover{
-color: #C99B10;
-}
-.footer__title {
-  font-size: 1.1rem;
-  color: #212245;
-  font-weight: 600;
-}
-
-.footer_pages{
-  padding-bottom: 7px;
-  font-size: 1.1rem;
-  color: #212245;
-  font-weight: 600;
-}
-.pages{
-  margin-left: -17px;
-  transition: 0.3s;
-}
-.pages a:hover {
-  color: #C99B10;
-}
-
-.social__links span i {
-  padding: 5px;
-  background: #744830;
-  color: #fff;
-  border-radius: 50%;
-  transition: 0.3s;
-}
-
-.social__links span i:hover {
-  background: #C99B10;
-  
-}
-
-
-.copyright__text {
+.luca-footer p {
   font-size: 0.8rem;
+  line-height: 1.9;
+  color: #82664a;
+  margin-bottom: 12px;
+}
+.luca-footer-brand img {
+  display: block;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 14px;
+  mix-blend-mode: multiply;
+}
+.luca-footer-brand p {
+  max-width: 29ch;
+}
+.footer-demo-tag {
+  display: inline-block;
+  border: 1px solid #ceae83;
+  padding: 5px 9px;
+  border-radius: 5px;
+  font-size: 0.6rem;
+  color: #8b6540;
+  letter-spacing: 0.025em;
+}
+.luca-footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.luca-footer li {
+  margin-bottom: 10px;
+}
+.luca-footer li a {
+  font-size: 0.8rem;
+  color: #795435;
+}
+.luca-footer a:hover {
+  color: #4c2c16;
+  text-decoration: underline;
+}
+.footer-contact-link {
+  display: inline-block;
+  font-size: 0.95rem;
+  color: #744830;
+  font-weight: 600;
+}
+.footer-social-links {
+  display: flex;
+  gap: 12px;
+}
+.footer-social-links a {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #c9a77b;
+  border-radius: 50%;
   color: #744830;
 }
-
-
-
-@media only screen and (max-width: 768px) {
-  .footer__title {
-    font-size: 0.8rem;
+.footer-social-links a:hover {
+  background: #e9d0a9;
+  text-decoration: none;
+}
+.luca-footer-bottom {
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+  padding-top: 24px;
+  margin-top: 34px;
+  border-top: 1px solid #d7bb93;
+}
+.luca-footer-bottom p {
+  font-size: 0.65rem;
+  margin: 0;
+  max-width: 72ch;
+}
+.luca-footer-bottom p:last-child {
+  white-space: nowrap;
+}
+.luca-footer :focus-visible {
+  outline: 2px solid #744830;
+  outline-offset: 4px;
+}
+@media (max-width: 900px) {
+  .luca-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
   }
-
-  .delivery__time-item span {
-    font-size: 0.8rem;
-  }
-
-  .delivery__time-item p {
-    font-size: 0.7rem;
-    margin-bottom: 0;
+  .luca-footer-bottom {
+    flex-direction: column;
+    gap: 10px;
   }
 }
-
-@media only screen and (max-width: 576px) {
-  .copyright__text {
-    text-align: center;
+@media (max-width: 520px) {
+  .luca-footer {
+    padding-top: 36px;
   }
-
-  .social__links p {
-    font-size: 0.8rem;
+  .luca-footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
   }
-
-  .social__links span {
-    padding: 4px;
+  .luca-footer-brand p {
+    max-width: none;
   }
-  .social__links span a {
-    font-size: 0.7rem;
+  .luca-footer-bottom p:last-child {
+    white-space: normal;
   }
 }

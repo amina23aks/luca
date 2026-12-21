@@ -27,4 +27,5 @@ jobs:
             sleep 1
           done
           curl --fail http://127.0.0.1:8080/foods/09 | grep 'root'
+          curl --fail http://127.0.0.1:8080/admin-demo | grep 'root'
           curl --fail -I http://127.0.0.1:8080/login | grep -i content-security-policy

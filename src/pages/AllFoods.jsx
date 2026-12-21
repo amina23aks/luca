@@ -3,14 +3,10 @@ import { useSearchParams } from "react-router-dom";
 
 import { Container, Row, Col } from "reactstrap";
 
-import products, { categories, collectionLabels } from "../lib/catalog";
+import { categories } from "../lib/catalog";
+import { useCatalog } from "../lib/useCatalog";
 import ProductCard from "../components/UI/product-card/ProductCard";
 import ReactPaginateModule from "react-paginate";
-
-import foodCategoryImg01 from "../assets/images/cake.png";
-import foodCategoryImg02 from "../assets/images/Tarte.png";
-import foodCategoryImg03 from "../assets/images/Viennoiserie.png";
-import foodCategoryImg04 from "../assets/images/Entremets.png";
 
 import "../styles/all-foods.css";
 import "../styles/pagination.css";
@@ -19,6 +15,14 @@ import "../styles/pagination.css";
 const ReactPaginate = ReactPaginateModule.default ?? ReactPaginateModule;
 
 const AllFoods = () => {
+  const products = useCatalog();
+  const collectionEntries = [
+    ...new Map(
+      products
+        .filter((product) => product.family !== product.id)
+        .map((product) => [product.family, product.familyLabel]),
+    ),
+  ];
   const [searchTerm, setSearchTerm] = useState("");
   const [params, setParams] = useSearchParams();
   const category = (params.get("category") || "ALL").toUpperCase();
@@ -102,9 +106,9 @@ const AllFoods = () => {
 
           <Col lg="12">
             <p className="menu-price-note">
-              Published menu prices are indicative. Older products keep their
-              original prototype prices, clearly marked. Availability is
-              confirmed with the boutique.
+              Published prices are indicative. Estimated, prototype and local
+              demo prices are labelled separately. Confirm actual prices and
+              availability with the boutique.
             </p>
             {category !== "ALL" && (
               <div className="menu-collections">
@@ -117,7 +121,7 @@ const AllFoods = () => {
                 >
                   All varieties
                 </button>
-                {Object.entries(collectionLabels)
+                {collectionEntries
                   .filter(([key]) =>
                     products.some(
                       (p) =>

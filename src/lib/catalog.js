@@ -1,5 +1,6 @@
 import source from "../assets/data/products.json";
 import refresh from "../assets/data/menu-refresh.json";
+import { createDemoCatalog } from "./catalog-demo";
 export const aliases = { 21: "11", 35: "17", 36: "06", 38: "16" };
 export const categories = [
   "Gros-modèles",
@@ -28,7 +29,7 @@ function family(p) {
   if (["33", "41", "44"].includes(p.id)) return "entremets-chocolat";
   return p.id;
 }
-export const products = [
+export const baseProducts = [
   ...source.filter((p) => !aliases[p.id] && p.id !== "37"),
   ...refresh.additions,
 ]
@@ -55,6 +56,16 @@ export const products = [
       categories.indexOf(a.category) - categories.indexOf(b.category) ||
       a.family.localeCompare(b.family, "fr"),
   );
+const demo = createDemoCatalog(baseProducts, categories);
+export const products = demo.products;
+export const subscribeCatalog = demo.subscribe;
+export const getCatalogSnapshot = demo.getSnapshot;
+export const getAdminProducts = demo.all;
+export const saveDemoProduct = demo.save;
+export const setDemoProductHidden = demo.setHidden;
+export const resetDemoCatalog = demo.reset;
+export const exportDemoCatalog = demo.exportJSON;
+export const importDemoCatalog = demo.importJSON;
 export const findProduct = (id) =>
   products.find((p) => p.id === (aliases[String(id)] || String(id)));
 export const variantsFor = (p) =>
@@ -76,9 +87,11 @@ export const relatedFor = (p) => {
 export const formatPrice = (value) =>
   `${new Intl.NumberFormat("fr-DZ").format(value)} DA`;
 export const priceLabel = (p) =>
-  p.priceStatus === "published"
-    ? "Prix publié · à confirmer en boutique"
-    : p.priceStatus === "estimated"
-      ? "Estimation · non confirmée"
-      : "Tarif prototype · non confirmé";
+  p.priceStatus === "demo"
+    ? "Tarif démo local · non confirmé"
+    : p.priceStatus === "published"
+      ? "Prix publié · à confirmer en boutique"
+      : p.priceStatus === "estimated"
+        ? "Estimation · non confirmée"
+        : "Tarif prototype · non confirmé";
 export default products;

@@ -1,8 +1,9 @@
 import { configureStore } from "@reduxjs/toolkit";
-import cartSlice from "./shopping-cart/cartSlice";
+import cartSlice, { cartActions } from "./shopping-cart/cartSlice";
 import cartUiSlice from "./shopping-cart/cartUiSlice";
-import favoritesReducer from "./favoritesSlice"; // Import the favorites reducer
+import favoritesReducer, { favoritesActions } from "./favoritesSlice"; // Import the favorites reducer
 import { writeStorage } from "../lib/storage";
+import { subscribeCatalog } from "../lib/catalog";
 
 const store = configureStore({
   reducer: {
@@ -22,5 +23,9 @@ store.subscribe(() => {
     "favoriteIds",
     favorites.items.map((p) => p.id),
   );
+});
+subscribeCatalog(() => {
+  store.dispatch(cartActions.refreshCatalog());
+  store.dispatch(favoritesActions.refreshCatalog());
 });
 export default store;

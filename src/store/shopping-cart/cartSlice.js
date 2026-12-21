@@ -65,6 +65,9 @@ const cartSlice = createSlice({
         calculateCart(state.cartItems.filter((p) => p.id !== payload)),
       );
     },
+    refreshCatalog(state) {
+      return calculateCart(hydrateCart(state.cartItems));
+    },
     clearCart() {
       return calculateCart([]);
     },

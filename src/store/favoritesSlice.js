@@ -9,6 +9,11 @@ const slice = createSlice({
   name: "favorites",
   initialState: { items },
   reducers: {
+    refreshCatalog(state) {
+      state.items = state.items
+        .map((item) => findProduct(item.id))
+        .filter(Boolean);
+    },
     addFavorite(state, { payload }) {
       const p = findProduct(payload?.id);
       if (p && !state.items.some((i) => i.id === p.id)) state.items.push(p);

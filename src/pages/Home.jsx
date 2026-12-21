@@ -18,6 +18,7 @@ import featureImg02 from "../assets/images/cake.gif";
 import featureImg03 from "../assets/images/box.gif";
 
 import { findProduct } from "../lib/catalog";
+import { useCatalog } from "../lib/useCatalog";
 import ProductCard from "../components/UI/product-card/ProductCard.jsx";
 import whyImg from "../assets/images/why.jpg";
 
@@ -43,11 +44,15 @@ const featureData = [
   },
 ];
 
-const homeMenu = ["47", "41", "46", "39", "09", "27", "43", "44"].map(
-  findProduct,
-);
-
 const Home = () => {
+  const catalog = useCatalog();
+  const preferred = ["47", "41", "46", "39", "09", "27", "43", "44"]
+    .map(findProduct)
+    .filter(Boolean);
+  const homeMenu = [
+    ...preferred,
+    ...catalog.filter((p) => !preferred.some((item) => item.id === p.id)),
+  ].slice(0, 8);
   return (
     <Helmet title="Home">
       <section className="home-hero">
