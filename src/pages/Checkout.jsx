@@ -219,7 +219,12 @@ export default function Checkout() {
             >
               <div className="checkout-summary-heading">
                 <h2 id="order-summary-title">Your selection</h2>
-                <span>{items.reduce((n, p) => n + p.quantity, 0)} items</span>
+                <span>
+                  {items.reduce((n, p) => n + p.quantity, 0)}{" "}
+                  {items.reduce((n, p) => n + p.quantity, 0) === 1
+                    ? "item"
+                    : "items"}
+                </span>
               </div>
               <ul className="checkout-items">
                 {items.map((p) => (

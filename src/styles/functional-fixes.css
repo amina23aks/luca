@@ -274,6 +274,10 @@
   height: 100%;
 }
 
+/* Clip off-screen animation transforms without creating a scroll container. */
+main#main-content {
+  overflow-x: clip;
+}
 /* Catalogue additions keep the original page colours and product cards. */
 .food__category {
   flex-wrap: wrap;

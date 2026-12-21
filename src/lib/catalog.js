@@ -61,16 +61,16 @@ export const variantsFor = (p) =>
         (other) => other.family === p.family && other.category === p.category,
       )
     : [];
-export const relatedFor = (p) =>
-  p
-    ? products
-        .filter((other) => other.category === p.category && other.id !== p.id)
-        .sort(
-          (a, b) =>
-            Number(b.family === p.family) - Number(a.family === p.family),
-        )
-        .slice(0, 4)
-    : [];
+export const relatedFor = (p) => {
+  if (!p) return [];
+  const sameCategory = products.filter(
+    (other) => other.category === p.category && other.id !== p.id,
+  );
+  const sameCollection = sameCategory.filter(
+    (other) => other.family === p.family,
+  );
+  return (sameCollection.length ? sameCollection : sameCategory).slice(0, 4);
+};
 export const formatPrice = (value) =>
   `${new Intl.NumberFormat("fr-DZ").format(value)} DA`;
 export const priceLabel = (p) =>

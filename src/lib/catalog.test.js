@@ -31,6 +31,7 @@ describe("catalogue identity", () => {
     ]);
   });
   it("excludes the current product and unrelated categories from recommendations", () => {
+    expect(relatedFor(findProduct("19")).map((p) => p.id)).toEqual(["23"]);
     for (const p of products)
       for (const other of relatedFor(p)) {
         expect(other.id).not.toBe(p.id);
