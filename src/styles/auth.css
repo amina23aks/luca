@@ -1,9 +1,14 @@
 .auth-page {
   background: #faf7f2;
-  padding: 64px 24px;
+  padding: 44px 24px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
 }
 .auth-shell {
-  max-width: 520px;
+  max-width: 440px;
+  position: relative;
+  z-index: 1;
   margin: auto;
   border: 1px solid #e7ddd1;
   border-radius: 24px;
@@ -12,13 +17,13 @@
   box-shadow: 0 24px 80px #57321e0c;
 }
 .auth-panel {
-  padding: 44px;
+  padding: 30px;
 }
 .auth-tabs {
   display: flex;
   gap: 24px;
   border-bottom: 1px solid #e7ddd1;
-  margin-bottom: 32px;
+  margin-bottom: 24px;
 }
 .auth-tabs a {
   padding: 0 0 12px;
@@ -32,7 +37,7 @@
   line-height: 1.4;
 }
 .auth-panel form {
-  margin-top: 24px;
+  margin-top: 18px;
 }
 .auth-panel fieldset {
   border: 0;
@@ -41,7 +46,7 @@
 }
 .auth-panel label {
   display: block;
-  margin: 18px 0 8px;
+  margin: 14px 0 6px;
   font-weight: 600;
   color: #483c32;
 }
@@ -79,8 +84,9 @@
   background: #faf4e8;
   border: 1px solid #e6d6bb;
   border-radius: 10px;
-  padding: 16px;
-  line-height: 1.7;
+  padding: 12px;
+  font-size: 0.82rem;
+  line-height: 1.6;
   color: #5a432f;
 }
 .form-error {
@@ -146,9 +152,66 @@
   outline-offset: 3px;
 }
 
-.auth-back {
-  display: inline-block;
-  margin-bottom: 28px;
-  color: #754b33;
-  font-size: 0.9rem;
+.auth-pastry-decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.auth-floating-pastry {
+  position: absolute;
+  width: clamp(120px, 15vw, 205px);
+  height: 205px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 20px 16px #76503816);
+  animation: pastry-float 7s ease-in-out infinite;
+}
+.pastry-one {
+  top: 15%;
+  left: max(4%, calc(50% - 490px));
+  transform: rotate(-14deg);
+}
+.pastry-two {
+  bottom: 17%;
+  right: max(4%, calc(50% - 490px));
+  animation-delay: -3.5s;
+}
+.auth-decor-ring {
+  position: absolute;
+  border: 1px solid #d7c2a24d;
+  border-radius: 50%;
+  width: 300px;
+  height: 300px;
+}
+.ring-one {
+  left: -100px;
+  bottom: -80px;
+}
+.ring-two {
+  right: -150px;
+  top: -100px;
+  width: 400px;
+  height: 400px;
+}
+@keyframes pastry-float {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: -7deg;
+  }
+  50% {
+    translate: 0 -18px;
+    rotate: 3deg;
+  }
+}
+@media (max-width: 1000px) {
+  .auth-floating-pastry {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-floating-pastry {
+    animation: none;
+  }
 }

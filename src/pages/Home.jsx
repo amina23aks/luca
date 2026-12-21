@@ -1,5 +1,6 @@
 import React from "react";
 
+import SourcePhoto from "../components/UI/SourcePhoto";
 import Helmet from "../components/Helmet/Helmet.jsx";
 import { Container, Row, Col, ListGroup, ListGroupItem } from "reactstrap";
 
@@ -42,7 +43,9 @@ const featureData = [
   },
 ];
 
-const homeMenu = ["47", "41", "46", "39"].map(findProduct);
+const homeMenu = ["47", "41", "46", "39", "09", "27", "43", "44"].map(
+  findProduct,
+);
 
 const Home = () => {
   return (
@@ -66,47 +69,42 @@ const Home = () => {
                   touche sucrée à vos moments spéciaux !
                 </p>
 
-                <div className="hero__btns d-flex align-items-center gap-5 mt-4">
-                  <button className="order__btn d-flex align-items-center justify-content-between">
-                    <Link to="/About">En savoir plus sur Luca Castello</Link>{" "}
-                    <i className="ri-arrow-right-s-line"></i>
-                  </button>
-
-                  <button className="all__foods-btn">
-                    <Link to="/Menu">Explorez notre menu</Link>
-                  </button>
+                <div className="hero__btns mt-4">
+                  <Link className="home-primary-button" to="/Menu">
+                    Explorez notre menu <span aria-hidden="true">↗</span>
+                  </Link>
                 </div>
-
-                <div className="hero__service d-flex align-items-center gap-5 mt-5">
-                  <p className="d-flex align-items-center gap-2">
-                    <span className="shipping__icon">
-                      <i className="ri-car-line"></i>
-                    </span>
-                    Livraison
-                  </p>
-
-                  <p className="d-flex align-items-center gap-2">
-                    <span className="shipping__icon">
-                      <i className="ri-shield-check-line"></i>
-                    </span>
-                    Paiement 100% sécurisé
-                  </p>
-                </div>
+                <p className="home-delivery-note">
+                  <i className="ri-truck-line" aria-hidden="true" />
+                  <span>
+                    Livraison disponible{" "}
+                    <small>
+                      Zones, tarifs et délais à confirmer en boutique.
+                    </small>
+                  </span>
+                </p>
               </div>
             </Col>
 
             <Col lg="6" md="6">
               <figure className="hero__img home-hero-visual">
-                <img
-                  src="/images/home/pastry-hero.png"
-                  alt="Composition de pâtisseries Lucas Castello : tarte pistache chocolat, Trianon et flan vanille"
-                  width="1024"
-                  height="1024"
+                <SourcePhoto
+                  src="https://tablebeep.com/public-image.php?id=3315&v=6d2e39b1"
+                  fallback="/images/product_01.7.jpg"
+                  alt="Trianon Lucas Castello photographié sur une assiette"
+                  width="900"
+                  height="1200"
                   fetchPriority="high"
                 />
                 <figcaption>
-                  Composition d’ambiance assistée par IA, à partir des visuels
-                  produits.
+                  Photo du menu Lucas Castello ·{" "}
+                  <a
+                    href="https://tablebeep.com/menu/la-patisserie-par-lucas-castello"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Source
+                  </a>
                 </figcaption>
               </figure>
             </Col>
@@ -226,9 +224,6 @@ const Home = () => {
               <h2 id="home-menu-title">Un aperçu du menu</h2>
               <p>Une petite sélection, du croissant au dessert.</p>
             </div>
-            <Link className="home-menu-all" to="/Menu">
-              Voir tout le menu <span aria-hidden="true">↗</span>
-            </Link>
           </div>
           <Row className="g-4">
             {homeMenu.map((item) => (
@@ -237,12 +232,17 @@ const Home = () => {
               </Col>
             ))}
           </Row>
+          <div className="home-menu-footer">
+            <Link className="home-primary-button" to="/Menu">
+              Voir tout le menu <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
         </Container>
       </section>
 
       <section>
         <Container>
-          <Row>
+          <Row className="align-items-center gy-4">
             <Col lg="6" md="6">
               <div className="testimonial">
                 <h5 className="testimonial__subtitle mb-4">Témoignages</h5>
@@ -250,10 +250,9 @@ const Home = () => {
                   Ce que nos <span>clients</span> en disent
                 </h2>
                 <p className="testimonial__desc">
-                  Nos clients apprécient la qualité exceptionnelle et
-                  l'authenticité de nos pâtisseries. Chaque création est une
-                  véritable œuvre d'art culinaire, préparée avec soin et
-                  passion.
+                  Une sélection de courts extraits d’avis publics sur nos
+                  boutiques. Retrouvez chaque témoignage complet et son contexte
+                  dans la source.
                 </p>
 
                 <TestimonialSlider />
@@ -262,15 +261,23 @@ const Home = () => {
 
             <Col lg="6" md="6">
               <figure className="home-testimonial-visual">
-                <img
-                  src="/images/home/pastry-moment.png"
-                  alt="Flan à la vanille et café, dans une ambiance chaleureuse"
-                  width="1024"
-                  height="1024"
+                <SourcePhoto
+                  src="https://tablebeep.com/public-image.php?id=3319&v=4498206d"
+                  fallback="/images/product_2.6.jpg"
+                  alt="Tarte pistache chocolat au lait Lucas Castello, photo du menu"
+                  width="900"
+                  height="1200"
                   loading="lazy"
                 />
                 <figcaption>
-                  Un moment gourmand · composition d’ambiance assistée par IA.
+                  Photo du menu Lucas Castello ·{" "}
+                  <a
+                    href="https://tablebeep.com/menu/la-patisserie-par-lucas-castello"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Source
+                  </a>
                 </figcaption>
               </figure>
             </Col>

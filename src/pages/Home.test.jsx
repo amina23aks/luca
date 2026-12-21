@@ -41,6 +41,14 @@ it("preserves the original homepage and English navigation, removes only the Car
     screen.getByRole("heading", { name: "Explore Our Categories" }),
   ).toBeInTheDocument();
   expect(container.querySelector('img[src*="chocolate-creation"]')).toBeNull();
+  expect(screen.queryByText("Paiement 100% sécurisé")).not.toBeInTheDocument();
+  expect(screen.getByText("Livraison disponible")).toBeInTheDocument();
+  expect(container.querySelector('.home-hero a[href="/About"]')).toBeNull();
+  expect(container.querySelector(".home-hero img").src).toContain(
+    "tablebeep.com/public-image.php",
+  );
+  expect(screen.queryByRole("img", { name: "avatar" })).not.toBeInTheDocument();
+  expect(screen.getByText("Abdelkader. B")).toBeInTheDocument();
   expect(screen.queryByText("Une pause chocolatée")).not.toBeInTheDocument();
 });
 
@@ -53,6 +61,9 @@ it("offers a small varied menu instead of the tarts-only section", () => {
     </MemoryRouter>,
   );
   const menu = screen.getByRole("region", { name: "Un aperçu du menu" });
+  expect(
+    within(menu).getAllByRole("button", { name: /^Add to cart:/ }),
+  ).toHaveLength(8);
   expect(
     within(menu).getByText("Tarte Pistache Chocolat au Lait"),
   ).toBeInTheDocument();

@@ -13,6 +13,9 @@ it("never simulates successful authentication or sends a password when unconfigu
       </AuthProvider>
     </MemoryRouter>,
   );
+  expect(
+    screen.queryByRole("link", { name: /Back to Menu/ }),
+  ).not.toBeInTheDocument();
   expect(screen.queryByText("A little sweetness.")).not.toBeInTheDocument();
   expect(
     screen.getByRole("heading", { level: 1, name: "Welcome back" }),

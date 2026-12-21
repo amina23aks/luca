@@ -48,11 +48,22 @@ export default function AuthForm({ mode = "login" }) {
   }
   return (
     <section className="auth-page">
+      <div className="auth-pastry-decor" aria-hidden="true">
+        <img
+          className="auth-floating-pastry pastry-one"
+          src="/images/product_2.6.jpg"
+          alt=""
+        />
+        <img
+          className="auth-floating-pastry pastry-two"
+          src="/images/product_6.7.jpg"
+          alt=""
+        />
+        <span className="auth-decor-ring ring-one" />
+        <span className="auth-decor-ring ring-two" />
+      </div>
       <div className="auth-shell">
         <div className="auth-panel">
-          <Link className="auth-back" to="/Menu">
-            ← Back to Menu
-          </Link>
           <nav className="auth-tabs" aria-label="Account">
             <Link to="/login" aria-current={!signup ? "page" : undefined}>
               Login
