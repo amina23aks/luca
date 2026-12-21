@@ -9,7 +9,7 @@ function read(file, method) {
   });
 }
 export async function readProductImage(file) {
-  if (!file || !allowed.has(file.type))
+  if (!file || (file.type && !allowed.has(file.type)))
     throw new Error(
       "Choisissez une photo JPG, PNG ou WebP. Les fichiers SVG ne sont pas acceptés.",
     );
@@ -25,13 +25,17 @@ export async function readProductImage(file) {
   const webp =
     String.fromCharCode(...bytes.slice(0, 4)) === "RIFF" &&
     String.fromCharCode(...bytes.slice(8, 12)) === "WEBP";
-  if (!(
-    (file.type === "image/png" && png) ||
-    (file.type === "image/jpeg" && jpeg) ||
-    (file.type === "image/webp" && webp)
-  ))
+  const actualType = png
+    ? "image/png"
+    : jpeg
+      ? "image/jpeg"
+      : webp
+        ? "image/webp"
+        : null;
+  if (!actualType || (file.type && file.type !== actualType))
     throw new Error(
       "Le contenu du fichier ne correspond pas à une photo valide.",
     );
-  return read(file, "readAsDataURL");
+  const dataURL = await read(file, "readAsDataURL");
+  return "data:" + actualType + ";base64," + String(dataURL).split(",")[1];
 }
